@@ -1,16 +1,19 @@
 #! Classes
 
-<table id="classes">
+<input id="columnCount" type="range" min="1" max="10" value="3"/>
+<table id="dataTable">
     <tr><td> LOADING...
 </table>
 
 <script src="/js/classes.js"></script>
 <script>
-	var classes = [];
+	var dataArray 	= [];
 	var	cols	= 3;
 	var layout	= TableLayout.VertFirst;
 	
-    
+    const colcnt = document.getElementById("columnCount");
+    colcnt.addEventListener("change", arrayLayout);
+
     function relayout()
     {
         var tt			= document.getElementById('classes');
@@ -38,8 +41,8 @@
 			.then((response) => response.json())
 			.then((data) => 
 			{
-                classes         = toClasses(data.classes);
-                relayout();
+                dataArray         = toClasses(data.classes);
+                arrayLayout();
 			}
 		);
 	}
