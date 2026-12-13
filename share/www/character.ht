@@ -1,39 +1,20 @@
 #! (No Character)
 
+<img class="bio" id="bioImage" width="30%" align="right" />
+<h2>Attributes</h2>
+<div id="attributes" />
+<h2>Family Tree</h2>
+<div id="familyTree" />
+<h2>Context</h2>
+<div id="context" />
+
 <script src="/js/characters.js"></script>
-
-
-<table>
-    <tr><td width="75%" align="left">
-    This is the page for a character.  Seriously, don't look!
-    <td width="25%" align="right"><img id="bio" alt="bio" src="http://localhost" />
-</table>
-
-
+<script src="/js/details.js"></script>
 <script>
-
-    var img = document.getElementById("bio");
-    var char    = null;
-
-    function relayout()
-    {
-        var title               = document.getElementById("title");
-        title.innerText         = char.title();
-        document.title          = char.title();
-    }
-
-    function update() {
-		fetch(pathRewrite(window.location, "/api/character"))
-			.then((response) => response.json())
-			.then((data) => 
-			{
-                char    = new Character(data);
-                console.log(char)
-
-                relayout();
-			}
-		);
-    }
-    update();
-
+    var character = run("/api/character", (data) => {
+        return new Character(data);
+    }, (character) => {
+        // do more....
+    });
 </script>
+

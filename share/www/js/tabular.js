@@ -36,7 +36,13 @@ const colInput	= document.getElementById("ColumnInput");
 var	colCount 		= 3;
 
 if(colSlider != null){
+    if(sessionStorage.getItem("ColumnCount")){
+        colSlider.value = sessionStorage.getItem("ColumnCount");
+        colCount        = parseInt(sessionStorage.getItem("ColumnCount"));
+    }
+    
 	colSlider.addEventListener("change", function(){
+        sessionStorage.setItem("ColumnCount", colSlider.value);
 		colCount = parseInt(colSlider.value);
 		relayout();
 	});

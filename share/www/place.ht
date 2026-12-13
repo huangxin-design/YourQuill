@@ -1,0 +1,17 @@
+<img class="flag" id="flagImage" width="30%" align="right" />
+<h2>Attributes</h2>
+<div id="attributes" />
+<h2>Context</h2>
+<div id="context" />
+
+
+<script src="/js/places.js"></script>
+<script src="/js/details.js"></script>
+<script>
+    var place = run("/api/place", (data) => {
+        return new Place(data);
+    }, (place) => {
+        // do more....
+    });
+</script>
+
