@@ -163,5 +163,9 @@ namespace {
                 reg_webpage<p_dev_root_all_fragments>("/dev/root/all_frags").argument("id", "RootDir ID").label("AllFrags")
             });
             reg_webpage<p_dev_roots>("/dev/roots");
+
+            reg_webtemplate("/root", wksp::shared("www/root.ht"sv));
+            reg_webtemplate("/roots", wksp::shared("www/roots.ht"sv));
+
         }
 }

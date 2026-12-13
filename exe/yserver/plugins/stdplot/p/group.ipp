@@ -75,7 +75,9 @@ namespace {
             reg_webpage<p_api_group_key>("/api/group/key").argument("ID", "Group ID");
             reg_webpage<p_api_groups>("/api/groups");
 
-            reg_webtemplate("/groups", wksp::shared("www/groups.ht"sv));
             reg_webpage<p_dev_groups>("/dev/groups");
+
+            reg_webtemplate("/group", wksp::shared("www/group.ht"sv));
+            reg_webtemplate("/groups", wksp::shared("www/groups.ht"sv));
         }
 }

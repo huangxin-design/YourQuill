@@ -1,0 +1,12 @@
+#! Roots
+
+<input id="ColumnSlider" type="range" min="1" max="10" value="3"/>
+<table id="RootTable">
+    <tr><td> LOADING...
+</table>
+
+<script src="/js/roots.js"></script>
+<script src="/js/tabular.js"></script>
+<script>
+	reloadRoots();
+</script>

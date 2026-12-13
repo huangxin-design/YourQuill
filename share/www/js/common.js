@@ -176,3 +176,12 @@ function wrapHorzCardTable(table, items, cols=3){
         }
     }
 }
+
+function nonnull(items){
+    for( const i of items){
+		if(i != null)
+			return i;
+	}
+	return null;
+}
+

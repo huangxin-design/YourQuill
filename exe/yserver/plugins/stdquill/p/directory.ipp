@@ -138,5 +138,8 @@ namespace {
                 reg_webpage<p_dev_directory_fragments>("/dev/directory/fragments").argument("id", "Directory ID").label("Frags"),
                 reg_webpage<p_dev_directory_subdirs>("/dev/directory/subdirs").argument("id", "Directory ID").label("Subdirs")
             });
+
+            reg_webtemplate("/directory", wksp::shared("www/directory.ht"sv));
+            reg_webtemplate("/directories", wksp::shared("www/directories.ht"sv));
         }
 }

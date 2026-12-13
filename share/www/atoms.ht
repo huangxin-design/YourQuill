@@ -15,7 +15,7 @@
 
 <script src="/js/atoms.js"></script>
 <script src="/js/classes.js"></script>
-<script src="/js/browser.js"></script>
+<script src="/js/tabular.js"></script>
 <script>
     reloadAtoms();
 </script>

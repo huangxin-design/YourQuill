@@ -150,5 +150,9 @@ namespace {
                 reg_webpage<p_dev_folder_subs>("/dev/folder/subs").label("Subs")
             });
             reg_webpage<p_dev_folders>("/dev/folders");
+
+            reg_webtemplate("/folder", wksp::shared("www/folder.ht"sv));
+            reg_webtemplate("/folders", wksp::shared("www/folders.ht"sv));
+
         }
 }

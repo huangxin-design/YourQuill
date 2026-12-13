@@ -75,8 +75,10 @@ namespace {
             reg_webpage<p_api_event_key>("/api/event/key").argument("ID", "Event ID");
             reg_webpage<p_api_events>("/api/events");
 
-            reg_webtemplate("/events", wksp::shared("www/events.ht"sv));
-            
             reg_webpage<p_dev_events>("/dev/events");
+
+            reg_webtemplate("/calendar", wksp::shared("www/calendar.ht"sv));
+            reg_webtemplate("/event", wksp::shared("www/event.ht"sv));
+            reg_webtemplate("/events", wksp::shared("www/events.ht"sv));
         }
 }
