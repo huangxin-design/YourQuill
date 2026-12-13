@@ -174,4 +174,25 @@ img.icon {
     max-height: 48px;
 }
 
+/*
+	This is for dropdowns....
+*/
+.dropbtn {
+	padding: 16px;
+}
+
+.dropdown {
+	position: relative;
+	display: inline-block;
+}
+
+.dropHide {
+	display: none;
+	z-index: 1;
+}
+
+.dropShow {
+	display: block;
+}
+
 

@@ -32,32 +32,6 @@ function pathRewrite(url, path){
 	return ret;
 }
 
-function arrayLayout()
-{
-var layout	= TableLayout.VertFirst;	// temporary...
-
-	var tt	= document.getElementById("dataTable");
-    var cc 	= document.getElementById("columnCount");
-
-	var cols    = parseInt(cc.value);
-	tt.innerHTML	= '';	// clear the old
-	
-	switch(layout){
-	case TableLayout.VertFirst:
-		vertFirstCardTable(tt, dataArray, cols);
-		break;
-	case TableLayout.WrapHorz:
-		wrapHorzCardTable(tt, dataArray, cols);
-		break;
-	case TableLayout.Detailed:
-		for(var idx =0; idx<dataArray.length; ++idx){
-			var trow	= document.createElement('tr');
-			tt.appendChild(trow);
-			
-		}
-		break;
-	}
-}
 
 function thumbnail(x, icon, obj = false)
 {

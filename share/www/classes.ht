@@ -6,6 +6,8 @@
 </table>
 
 <script src="/js/classes.js"></script>
+<!-- script src="/js/dataTable.js"></script -->
+
 <script>
 	var dataArray 	= [];
 	var	cols	= 3;

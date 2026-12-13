@@ -1,30 +1,15 @@
 #! Characters
 
-<input id="columnCount" type="range" min="1" max="10" value="3"/>
-<table id="dataTable">
+<input id="ColumnSlider" type="range" min="1" max="10" value="3"/>
+<table id="CharacterTable">
     <tr><td> LOADING...
 </table>
 
+<script src="/js/atoms.js"></script>
 <script src="/js/characters.js"></script>
+<script src="/js/classes.js"></script>
+<script src="/js/browser.js"></script>
 <script>
-	var dataArray 	= [];
-	var layout	= TableLayout.VertFirst;
-    
-    const colcnt = document.getElementById("columnCount");
-    colcnt.addEventListener("change", arrayLayout);
-	
-	function update() {
-		fetch(pathRewrite(window.location, "/api/characters"))
-			.then((response) => response.json())
-			.then((data) => 
-			{
-                dataArray            = toCharacters(data.characters);
-                arrayLayout();
-			}
-		);
-	}
-	
-	update();
-	
+	reloadCharacters();
 </script>
 
