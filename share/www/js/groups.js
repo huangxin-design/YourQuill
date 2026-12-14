@@ -16,6 +16,10 @@ class Group extends Obj {
     brief(){
         return this.data.brief;
     }
+
+    url(){
+        return `/group?id=${this.id}`;
+    }
 };
 
 function toGroups(data) {

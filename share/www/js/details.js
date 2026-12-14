@@ -21,6 +21,8 @@ var pageData    = null;
 const params    = new URLSearchParams(window.location.search);
 const ID        = params.get('id');
 
+var classList   = [];
+
 function run(api, parse, done = emptyLambda ){
     apiUrl  = api;
     
@@ -41,19 +43,22 @@ function run(api, parse, done = emptyLambda ){
     
 }
 
-function keyValue(table, key, value) {
+function keyValue(table, key, value, id=null) {
     let tr = document.createElement('tr');
     let th = document.createElement('th');
     th.setAttribute('align', 'left');
     th.innerText = key;
     tr.appendChild(th);
     let td = document.createElement('td');
+    if(id != null)
+        td.setAttribute("id", id);
+    
     td.innerText = value;
     tr.appendChild(td);
     table.appendChild(tr);
 }
 
-function atomHeader(data) {
+function atomHeader(data, done=emptyLambda) {
     let ah  = document.getElementById("AtomHeader");
     if(ah == null)
         return;
@@ -61,13 +66,64 @@ function atomHeader(data) {
     keyValue(ah, 'ID', ID);
     keyValue(ah, 'Key', data.key);
     keyValue(ah, 'Brief', data.brief());
+    keyValue(ah, 'Classes', '', 'AtomClasses');
+
+    let url = pathRewrite(window.location, "/api/classes", "atom=" + ID);
+    fetch(url)
+        .then((response) => response.json())
+        .then((data) =>  {
+            let x = document.getElementById('AtomClasses');
+            x.innerHtml = '';
+            
+            classList = toClasses(data.classes);
+            let f = true;
+            for(const n in classList){
+                if(f){
+                    f = false;
+                } else {
+                    x.appendChild(document.createTextNode(", "));
+                }
+                
+                let u = null;
+                k   = classList[n].key;
+                
+                if(k == 'Book')
+                    u = '/book';
+                if(k == "Character")
+                    u = '/character';
+                if(k == 'Entity')
+                    u = '/entity';
+                if(k == 'Event')
+                    u = '/event';
+                if(k == 'Game')
+                    u = '/game';
+                if(k == 'Group')
+                    u = '/group';
+                if(k == 'Organization')
+                    u = '/organization';
+                if(k == 'Place')
+                    u = '/Place';
+
+                console.log(k);
+                if(u != null){
+                    var a = document.createElement('a');
+                    a.setAttribute('href', pathRewrite(window.location, u, "id="+ID));
+                    a.innerText = classList[n].title();
+                    x.appendChild(a);
+                } else {
+                    var s = document.createElement('span');
+                    s.innerText = classList[n].title();
+                    x.appendChild(document.createTextNode(classList[n].title()));
+                }
+            }
+        }
+    );
 }
 
 function atomAttributes(done = renderAttributes){
     if(ID == null)
         return;
     let url = pathRewrite(window.location, "/api/attributes", "atom=" + ID);
-    console.log(url);
     fetch(url)
         .then((response) => response.json())
         .then((data) =>  {

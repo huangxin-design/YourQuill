@@ -2,7 +2,7 @@
 
 <img class="bio" id="image" width="30%" align="right" />
 
-<table id="AtomHeader" />
+<table id="AtomHeader" ></table>
 
 <h2>Attributes</h2>
 <table id="AttributeTable" ></table>
@@ -10,9 +10,10 @@
 <div id="context" />
 
 <script src="/js/atoms.js"></script>
+<script src="/js/classes.js"></script>
 <script src="/js/details.js"></script>
 <script>
-    var character = run("/api/character", (data) => {
+    var atom = run("/api/atom", (data) => {
         return new Atom(data);
     }, firstLoad);
     

@@ -11,6 +11,7 @@
 <div id="context" />
 
 <script src="/js/books.js"></script>
+<script src="/js/classes.js"></script>
 <script src="/js/details.js"></script>
 <script>
     var book = run("/api/book", (data) => {
