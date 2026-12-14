@@ -26,9 +26,11 @@ function fetchJSON(url) {
         });
 }
 
-function pathRewrite(url, path){
+function pathRewrite(url, path, query=null){
 	var ret = new URL(url.toString());
 	ret.pathname = path;
+	if(query != null)
+		ret.search	= query;
 	return ret;
 }
 
@@ -140,7 +142,8 @@ class Obj {
 };
 
 
-
+function emptyLambda() {
+}
 
 ////////////////////////////////////////////////////////////////////////////////
 

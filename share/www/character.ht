@@ -1,8 +1,12 @@
 #! (No Character)
 
 <img class="bio" id="bioImage" width="30%" align="right" />
+
+<table id="AtomHeader" >
+</table>
+
 <h2>Attributes</h2>
-<div id="attributes" />
+<table id="AttributeTable" ></table>
 <h2>Family Tree</h2>
 <div id="familyTree" />
 <h2>Context</h2>
@@ -13,8 +17,12 @@
 <script>
     var character = run("/api/character", (data) => {
         return new Character(data);
-    }, (character) => {
-        // do more....
-    });
+    }, firstLoad);
+    
+    function firstLoad(character){
+        atomHeader(character);
+        atomAttributes();
+        atomContext();
+    }
 </script>
 
