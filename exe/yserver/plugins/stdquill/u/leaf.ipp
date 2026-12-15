@@ -86,6 +86,11 @@ namespace {
         diffrep.exec_reindex();
         
         u_atom(x.atom, diffrep.items, chg, {.icon = x.icon.to, .startup=true} );
+        
+        if(chg == Change::Added){
+            static thread_local CacheQuery uAtomLeaf( "UPDATE Atoms SET leaf=? WHERE id=?");
+            uAtomLeaf.exec(l.id, x.atom.id);
+        }
 
         //  Get the atom too
         Leaf::Notify::notify(x);

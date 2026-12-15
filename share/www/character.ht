@@ -10,7 +10,7 @@
 <h2>Family Tree</h2>
 <div id="familyTree" />
 <h2>Context</h2>
-<div id="context" />
+<div id="AtomContext" ></div>
 
 <script src="/js/characters.js"></script>
 <script src="/js/classes.js"></script>

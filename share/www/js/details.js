@@ -1,7 +1,5 @@
 var attrTable  = document.getElementById("AttributeTable");
 
-var context     = document.getElementById("context");
-
 // If present... table of iamges...
 var images  = document.getElementById("images");
 
@@ -76,13 +74,15 @@ function atomHeader(data, done=emptyLambda) {
             x.innerHtml = '';
             
             classList = toClasses(data.classes);
+
+            let a = document.createElement('a');
+            a.setAttribute('href', pathRewrite(window.location, '/atom', "id="+ID));
+            a.innerText = '(Atom)';
+            x.appendChild(a);
+
             let f = true;
             for(const n in classList){
-                if(f){
-                    f = false;
-                } else {
-                    x.appendChild(document.createTextNode(", "));
-                }
+                x.appendChild(document.createTextNode(", "));
                 
                 let u = null;
                 k   = classList[n].key;
@@ -106,7 +106,7 @@ function atomHeader(data, done=emptyLambda) {
 
                 console.log(k);
                 if(u != null){
-                    var a = document.createElement('a');
+                    a = document.createElement('a');
                     a.setAttribute('href', pathRewrite(window.location, u, "id="+ID));
                     a.innerText = classList[n].title();
                     x.appendChild(a);
@@ -144,9 +144,36 @@ function renderAttributes(attrList){
 
 
 function atomContext(done = emptyLambda){
-    if(context == null)
+    let ctx     = document.getElementById("AtomContext");
+    if(ctx == null)
         return;
-    if(ID == null)
+
+    if(ID == null){
+        ctx.innerText = "No ID<";
         return;
+    }
+    console.log(pageData);
+    if(pageData.data.leaf){
+        ctx.innerText = "loading....";
+        let url = pathRewrite(window.location, "/api/leaf/data", "leaf=" + pageData.data.leaf);
+        console.log(url);
+        fetch(url)
+            .then((response) => response.json())
+            .then((data) =>  {
+                console.log(data);
+                writeAtomContext(data.context);
+            }
+        );
+    } else {
+        ctx.innerText = "Not something with context";
+    }
+    
 }
 
+function writeAtomContext(contextList) {
+    let ctx     = document.getElementById("AtomContext");
+    ctx.innerText = '';
+    for(const n in contextList){
+        ctx.innerText += contextList[n].data;
+    }
+}

@@ -7,7 +7,7 @@
 <h2>Attributes</h2>
 <table id="AttributeTable" ></table>
 <h2>Context</h2>
-<div id="context" />
+<div id="AtomContext" ></div>
 
 <script src="/js/atoms.js"></script>
 <script src="/js/classes.js"></script>
