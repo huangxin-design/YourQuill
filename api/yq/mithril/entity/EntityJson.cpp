@@ -4,6 +4,7 @@
 //
 ////////////////////////////////////////////////////////////////////////////////
 
+#include <yq/mithril/atom/AtomCDB.hpp>
 #include <yq/mithril/entity/Entity.hpp>
 #include <yq/mithril/entity/EntityCDB.hpp>
 #include <yq/mithril/entity/EntityJson.hpp>
@@ -14,6 +15,7 @@ namespace yq::mithril {
     {
         json j{
             { "id", x.id },
+            { "leaf", cdb::leaf((Atom) x.id).id },
             { "key", cdb::key(x) },
             { "name", cdb::name(x) }
         };

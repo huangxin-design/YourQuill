@@ -4,6 +4,7 @@
 //
 ////////////////////////////////////////////////////////////////////////////////
 
+#include <yq/mithril/atom/AtomCDB.hpp>
 #include <yq/mithril/game/Game.hpp>
 #include <yq/mithril/game/GameCDB.hpp>
 #include <yq/mithril/game/GameJson.hpp>
@@ -18,6 +19,7 @@ namespace yq::mithril {
             { "icon", cdb::icon(x).id },
             { "id", x.id },
             { "key", cdb::key(x) },
+            { "leaf", cdb::leaf((Atom) x.id).id },
             { "title", cdb::title(x) }
         };
         return j;

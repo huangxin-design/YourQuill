@@ -4,6 +4,7 @@
 //
 ////////////////////////////////////////////////////////////////////////////////
 
+#include <yq/mithril/atom/AtomCDB.hpp>
 #include <yq/mithril/group/Group.hpp>
 #include <yq/mithril/group/GroupCDB.hpp>
 #include <yq/mithril/group/GroupJson.hpp>
@@ -18,6 +19,7 @@ namespace yq::mithril {
             { "icon", cdb::icon(x).id },
             { "id", x.id },
             { "key", cdb::key(x) },
+            { "leaf", cdb::leaf((Atom) x.id).id },
             { "name", cdb::name(x) }
         };
         return j;

@@ -4,6 +4,7 @@
 //
 ////////////////////////////////////////////////////////////////////////////////
 
+#include <yq/mithril/atom/AtomCDB.hpp>
 #include <yq/mithril/character/Character.hpp>
 #include <yq/mithril/character/CharacterCDB.hpp>
 #include <yq/mithril/character/CharacterJson.hpp>
@@ -17,6 +18,7 @@ namespace yq::mithril {
             { "brief", cdb::brief(x) },
             { "icon", cdb::icon(x).id },
             { "id", x.id },
+            { "leaf", cdb::leaf((Atom) x.id).id },
             { "key", cdb::key(x) },
             { "name", cdb::name(x) }
         };
