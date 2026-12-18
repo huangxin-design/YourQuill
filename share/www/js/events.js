@@ -16,6 +16,10 @@ class Event extends Obj {
     brief(){
         return this.data.brief;
     }
+
+    url(){
+        return `/event?id=${this.id}`;
+    }
 };
 
 function toEvents(data) {

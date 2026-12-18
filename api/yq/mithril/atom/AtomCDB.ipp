@@ -216,7 +216,7 @@ namespace yq::mithril::cdb {
     {
         Atom::Info    ret;
         
-        static thread_local CacheQuery s("SELECT k, abbr, brief, name, leaf, parent FROM " TBL_ATOMS " WHERE id=?");
+        static thread_local CacheQuery s("SELECT k, abbr, brief, name, leaf, parent, doc FROM " TBL_ATOMS " WHERE id=?");
         auto s_af = s.af();
         s.bind(1, a);
         if(s.step() == SQResult::Row){
@@ -224,8 +224,9 @@ namespace yq::mithril::cdb {
             ret.abbr        = s.v_string(2);
             ret.brief       = s.v_string(3);
             ret.name        = s.v_string(4);
-            ret.brief       = Leaf{s.v_uint64(5)};
+            ret.leaf        = Leaf{s.v_uint64(5)};
             ret.parent      = Atom{s.v_uint64(6)};
+            ret.document    = Document{s.v_uint64(7)};
         }
         return ret;
     }

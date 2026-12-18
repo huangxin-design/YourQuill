@@ -26,11 +26,14 @@ function fetchJSON(url) {
         });
 }
 
-function pathRewrite(url, path){
+function pathRewrite(url, path, query=null){
 	var ret = new URL(url.toString());
 	ret.pathname = path;
+	if(query != null)
+		ret.search	= query;
 	return ret;
 }
+
 
 function thumbnail(x, icon, obj = false)
 {
@@ -139,7 +142,8 @@ class Obj {
 };
 
 
-
+function emptyLambda() {
+}
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -175,3 +179,12 @@ function wrapHorzCardTable(table, items, cols=3){
         }
     }
 }
+
+function nonnull(items){
+    for( const i of items){
+		if(i != null)
+			return i;
+	}
+	return null;
+}
+

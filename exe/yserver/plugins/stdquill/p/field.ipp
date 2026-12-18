@@ -176,5 +176,7 @@ namespace {
                 reg_webpage<p_dev_field_tags>("/dev/field/tags").argument("id", "Field ID").label("Fields")
             });
             reg_webpage<p_dev_fields>("/dev/fields");
+            reg_webtemplate("/field", wksp::shared("www/field.ht"sv));
+            reg_webtemplate("/fields", wksp::shared("www/fields.ht"sv));
         }
 }

@@ -48,8 +48,8 @@
 				<TD COLSPAN="3"><HR></TD>
 			</TR>
 			<TR>
-			    <TD id="navbar">NAVBAR</TD>
-				<TD COLSPAN="2">{{BODY}}</TD>
+			    <!-- TD id="navbar">NAVBAR</TD -->
+				<TD COLSPAN="3">{{BODY}}</TD>
 			</TR>
 			<TR>
 				<TD COLSPAN="3"><HR></TD>

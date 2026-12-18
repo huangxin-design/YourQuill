@@ -16,6 +16,10 @@ class Entity extends Obj {
     brief(){
         return this.data.brief;
     }
+
+    url(){
+        return `/entity?id=${this.id}`;
+    }
 };
 
 function toEntities(data) {

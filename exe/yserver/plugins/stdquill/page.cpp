@@ -1,3 +1,4 @@
+////////////////////////////////////////////////////////////////////////////////
 //
 //  YOUR QUILL
 //
@@ -75,6 +76,7 @@ using namespace yq::mithril::html;
 #include "p/directory.ipp"
 #include "p/document.ipp"
 #include "p/doodle.ipp"
+#include "p/editor.ipp"
 #include "p/explorer.ipp"
 #include "p/field.ipp"
 #include "p/folder.ipp"
@@ -166,6 +168,7 @@ namespace {
         reg_directory_pages();
         reg_document_pages();
         reg_doodle_pages();
+        reg_editor_pages();
         reg_explorer_pages();
         reg_field_pages();
         reg_folder_pages();
@@ -223,7 +226,7 @@ namespace {
         reg_webpage("/js/jquery.js", wksp::shared("www/js/jquery.js"sv));      // precaching
         reg_webimage("/logo", wksp::shared("www/img/yquill.svg"sv), Folder(), ".logo").alt_path("/favicon.ico");
         reg_webpage("/pkg/**", wksp::shared_all("www/pkg"sv));
-
+        reg_webpage("/test/**", make_dir_set(".test", "www/test"sv));
     }
     
     YQ_INVOKE(reg_me();)

@@ -25,10 +25,13 @@ namespace yq::mithril {
             { "name", i.name }
         };
         
-        if(i.leaf)
+        //if(i.document)
+            j["document"]   = i.document.id;
+        
+        //if(i.leaf)
             j["leaf"]   = i.leaf.id;
         
-        if(i.parent)
+        //if(i.parent)
             j["parent"] = i.parent.id;
         
         return j;

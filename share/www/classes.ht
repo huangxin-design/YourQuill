@@ -1,50 +1,15 @@
 #! Classes
 
-<table id="classes">
+<input id="ColumnSlider" type="range" min="1" max="10" value="3"/>
+<table id="ClassTable">
     <tr><td> LOADING...
 </table>
 
+<script src="/js/atoms.js"></script>
 <script src="/js/classes.js"></script>
+<script src="/js/tabular.js"></script>
 <script>
-	var classes = [];
-	var	cols	= 3;
-	var layout	= TableLayout.VertFirst;
-	
-    
-    function relayout()
-    {
-        var tt			= document.getElementById('classes');
-        tt.innerHTML	= '';	// clear the old
-        
-        switch(layout){
-        case TableLayout.VertFirst:
-            vertFirstCardTable(tt, classes, cols);
-            break;
-        case TableLayout.WrapHorz:
-            wrapHorzCardTable(tt, classes, cols);
-            break;
-        case TableLayout.Detailed:
-            for(var idx =0; idx<classes.length; ++idx){
-                var trow	= document.createElement('tr');
-                tt.appendChild(trow);
-                
-            }
-            break;
-        }
-    }
-	
-	function update() {
-		fetch(pathRewrite(window.location, "/api/classes"))
-			.then((response) => response.json())
-			.then((data) => 
-			{
-                classes         = toClasses(data.classes);
-                relayout();
-			}
-		);
-	}
-	
-	update();
-	
+	reloadClasses();
 </script>
+
 

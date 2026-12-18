@@ -75,8 +75,10 @@ namespace {
             reg_webpage<p_api_place_key>("/api/place/key").argument("ID", "Place ID");
             reg_webpage<p_api_places>("/api/places");
 
+            reg_webpage<p_dev_places>("/dev/places");
+
+            reg_webtemplate("/place", wksp::shared("www/place.ht"sv));
             reg_webtemplate("/places", wksp::shared("www/places.ht"sv));
             
-            reg_webpage<p_dev_places>("/dev/places");
         }
 }

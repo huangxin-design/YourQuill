@@ -4,3 +4,10 @@ class Document extends Obj {
 		super("/api/document", arg);
 	}
 };
+
+function toDocuments(data) {
+    var ret = [];
+    for( const x of data)
+        ret.push(new Document(x));
+    return ret;
+}

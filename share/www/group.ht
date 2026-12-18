@@ -1,0 +1,27 @@
+#! (No Atom)
+
+<img class="bio" id="image" width="30%" align="right" />
+
+<table id="AtomHeader" ></table>
+
+<h2>Attributes</h2>
+<table id="AttributeTable" ></table>
+
+<h2>Context</h2>
+<div id="context" />
+
+<script src="/js/groups.js"></script>
+<script src="/js/classes.js"></script>
+<script src="/js/details.js"></script>
+<script>
+    var group = run("/api/group", (data) => {
+        return new Group(data);
+    }, firstLoad);
+    
+    function firstLoad(group){
+        atomHeader(group);
+        atomAttributes();
+        atomContext();
+    }
+</script>
+

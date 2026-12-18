@@ -1,48 +1,21 @@
 #! Atoms
 
-<table id="atoms">
-    <tr><td> LOADING...
+<style>
+	th.filters { text-align: left; }
+</style>
+
+<table>
+<tr><th class="filters">Columns:</th><td><input id="ColumnSlider" type="range" min="1" max="10" value="3"/>
+<tr><th class="filters">Add:</th><td><button>Class</button><button>Field</button></td>
+</table>
+
+<table id="AtomTable">
+	<tr><td> LOADING...
 </table>
 
 <script src="/js/atoms.js"></script>
+<script src="/js/classes.js"></script>
+<script src="/js/tabular.js"></script>
 <script>
-    var atoms 	= [];
-    var	cols	= 3;
-    var layout	= TableLayout.VertFirst;
-
-
-    function relayout()
-    {
-        var tt			= document.getElementById('atoms');
-        tt.innerHTML	= '';	// clear the old
-        
-        switch(layout){
-        case TableLayout.VertFirst:
-            vertFirstCardTable(tt, atoms, cols);
-            break;
-        case TableLayout.WrapHorz:
-            wrapHorzCardTable(tt, atoms, cols);
-            break;
-        case TableLayout.Detailed:
-            for(var idx =0; idx<atoms.length; ++idx){
-                var trow	= document.createElement('tr');
-                tt.appendChild(trow);
-                
-            }
-            break;
-        }
-    }
-
-    function update() {
-        fetch(pathRewrite(window.location, "/api/atoms"))
-            .then((response) => response.json())
-            .then((data) => 
-            {
-                atoms            = toAtoms(data.atoms);
-                relayout();
-            }
-        );
-    }
-
-    update();
+    reloadAtoms();
 </script>
