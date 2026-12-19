@@ -231,7 +231,7 @@ namespace {
             const FileSpec   fsNovel(CACHE, "*.nw");
             const FileSpec   fsStyle(CACHE, cdb::styles_folder(), "*.sty");
             const FileSpec   fsTag(CACHE, cdb::tags_folder(), "*.tag");
-            const FileSpec   fsUser(CACHE, cdb::users_folder(), "*.usr");
+            const FileSpec   fsUser(CACHE, cdb::users_folder(), "*.user");
             const FileSpec   fsDoodle(CACHE, "*.d3x");
         
             //  -----------------------------------------------

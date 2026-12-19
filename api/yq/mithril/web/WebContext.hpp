@@ -13,6 +13,7 @@
 #include <yq/core/Enumeration.hpp>
 #include <yq/mithril/enum/DataRole.hpp>
 #include <yq/mithril/enum/SizeDesc.hpp>
+#include <yq/mithril/user/User.hpp>
 #include <yq/net/Http.hpp>
 #include <yq/net/Url.hpp>
 #include <yq/net/VersionSpec.hpp>
@@ -38,6 +39,7 @@ namespace yq::mithril {
     struct SessionData {
         std::string_view    ssid;
         std::string         username;
+        User                user;
         const RootDir*      def_root        = nullptr;
         unsigned int        columns         = 0;
         SizeDesc            icon_size       = SizeDesc::Small;
@@ -212,6 +214,7 @@ namespace yq::mithril {
         virtual void                    set_inspect_submit(bool) = 0;
         virtual void                    set_icon_size(SizeDesc) = 0;
         virtual void                    set_logged_in(bool) = 0;
+        virtual void                    set_user(User) = 0;
         virtual void                    set_username(std::string_view) = 0;
         
         WebContext(asio::io_context& _io_ctx);

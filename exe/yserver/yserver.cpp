@@ -30,6 +30,7 @@
 #include <yq/text/vsplit.hpp>
 #include <yq/typedef/string.hpp>
 
+#include <yq/mithril/user/UserCDB.hpp>
 #include <yq/mithril/web/WebAdapters.hpp>
 #include <yq/mithril/web/WebContext.hpp>
 #include <yq/mithril/web/WebHtml.hpp>
@@ -77,7 +78,7 @@ struct Session : public RefCount {
     ~Session();
 };
 
-struct Context : public WebContext, public RefCount {
+struct ServerContext : public WebContext, public RefCount {
     Ref<Session>        ss;
     std::string_view    cookie_ssid, cookie_magic;
     std::string         cookie;         // think I need to send this *EVERY* time
@@ -91,8 +92,9 @@ struct Context : public WebContext, public RefCount {
     
     stream::FixedBuffer<8192>   rx, tx;
     
-    Context(asio::io_context& _io_ctx);
+    ServerContext(asio::io_context& _io_ctx);
     
+    virtual void    set_user(User) override;
     virtual void    set_username(std::string_view sv) override;
     virtual void    set_admin(bool) override;
     virtual void    set_auto_edit(bool f) override;
@@ -250,11 +252,11 @@ namespace {
 //  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 //  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-    Context::Context(asio::io_context& _io_ctx) : WebContext(_io_ctx)
+    ServerContext::ServerContext(asio::io_context& _io_ctx) : WebContext(_io_ctx)
     {
     }
 
-    Context::Quality Context::check_session()
+    ServerContext::Quality ServerContext::check_session()
     {
         {
             tbb::spin_rw_mutex::scoped_lock  _lock(ss->mutex, false);
@@ -299,7 +301,7 @@ namespace {
         return Renew;
     }
     
-    Context::Quality    Context::config_session()
+    ServerContext::Quality    ServerContext::config_session()
     {
         if(!cookie_ssid.empty() && !cookie_magic.empty()){
                 // lookup the session
@@ -330,13 +332,13 @@ namespace {
     }
     
 
-    void    Context::send_cookie()
+    void    ServerContext::send_cookie()
     {
         if(ss)
             tx_header("Set-Cookie", ss->cookie);
     }
     
-    void    Context::set_admin(bool f) 
+    void    ServerContext::set_admin(bool f) 
     {
         if(ss){
             {
@@ -347,7 +349,7 @@ namespace {
         }
     }
 
-    void    Context::set_auto_edit(bool f) 
+    void    ServerContext::set_auto_edit(bool f) 
     {
         if(ss){
             {
@@ -358,7 +360,7 @@ namespace {
         }
     }
     
-    void    Context::set_columns(unsigned int v) 
+    void    ServerContext::set_columns(unsigned int v) 
     {
         if(ss){
             {
@@ -369,7 +371,7 @@ namespace {
         }
     }
     
-    void    Context::set_def_root(const RootDir*rt) 
+    void    ServerContext::set_def_root(const RootDir*rt) 
     {
         if(ss){
             {
@@ -380,7 +382,7 @@ namespace {
         }
     }
     
-    void    Context::set_icon_size(SizeDesc v) 
+    void    ServerContext::set_icon_size(SizeDesc v) 
     {
         if(ss){
             {
@@ -391,7 +393,7 @@ namespace {
         }
     }
 
-    void    Context::set_inspect_submit(bool v) 
+    void    ServerContext::set_inspect_submit(bool v) 
     {
         if(ss){
             {
@@ -402,7 +404,7 @@ namespace {
         }
     }
     
-    void    Context::set_logged_in(bool v) 
+    void    ServerContext::set_logged_in(bool v) 
     {
         if(ss){
             {
@@ -413,7 +415,27 @@ namespace {
         }
     }
     
-    void    Context::set_username(std::string_view sv) 
+    void    ServerContext::set_user(User u) 
+    {
+        std::string     k       = u ? cdb::key(u) : std::string();
+        bool            login   = u ? true : false;
+        bool            admin   = u ? cdb::is_admin(u) : false;
+
+        {
+            tbb::spin_rw_mutex::scoped_lock     _lock(ss->mutex, true);
+            ss->master.user         = u;
+            ss->master.username     = k;
+            ss->master.logged_in    = login;
+            ss->master.admin        = admin;
+        }
+        
+        session.username    = k;
+        session.user        = u;
+        session.logged_in   = login;
+        session.admin       = admin;
+    }
+    
+    void    ServerContext::set_username(std::string_view sv) 
     {
         if(ss){
             {
@@ -424,14 +446,14 @@ namespace {
         }
     }
     
-    size_t  Context::tx_content_size() const
+    size_t  ServerContext::tx_content_size() const
     {
         if(!tx_content)
             return 0;
         return tx_content -> size();
     }
 
-    void    Context::tx_header(std::string_view k, std::string_view v)
+    void    ServerContext::tx_header(std::string_view k, std::string_view v)
     {
         tx << k << ": " << v << "\r\n";
     }
@@ -485,7 +507,7 @@ public:
     
     asio::io_context&       m_context;
     asio::ip::tcp::socket   m_socket;
-    Ref<Context>            m_current;
+    Ref<ServerContext>      m_current;
     RxMode                  m_rxMode    = RxMethod;
     size_t                  m_next      = 0;
     size_t                  m_rxSoFar   = 0;
@@ -499,7 +521,7 @@ public:
     void    do_read()
     {
         if(!m_current)
-            m_current       = new Context(m_context);
+            m_current       = new ServerContext(m_context);
         if(m_rxMode == RxBody)
             do_body();
         else
@@ -540,7 +562,7 @@ public:
         );
     }
     
-    void    dispatch(Ref<Context> ctx)
+    void    dispatch(Ref<ServerContext> ctx)
     {
         static thread_local std::ofstream access_log(access_log_file(), std::ios_base::out | std::ios_base::app);
 
@@ -565,7 +587,7 @@ public:
         strftime(ctx->timestamp, sizeof(ctx->timestamp), "%F %T UTC", &ctx->timeparts);
 
         do {
-            if(ctx->config_session() == Context::Expired){
+            if(ctx->config_session() == ServerContext::Expired){
                 ctx -> status = HttpStatus::PageExpired;
                 break;
             }
@@ -586,8 +608,10 @@ public:
             
             //  temporary block to non-local posts (and others)
             if(!is_in(ctx->method, {hGet, hHead}) && !isLocal){
-                ctx->status = HttpStatus::Forbidden;
-                break;
+                if((ctx->method == hPost) && !pg.first->anonymous_posting()){
+                    ctx->status = HttpStatus::Forbidden;
+                    break;
+                }
             }
 
             try {
@@ -648,7 +672,7 @@ public:
     
     void    dispatch(HttpStatus code)
     {
-        Ref<Context> r   = new Context(m_context);
+        Ref<ServerContext> r   = new ServerContext(m_context);
         r -> status = code;
         send(r);
     }
@@ -860,7 +884,7 @@ public:
     }
     
     
-    void        send(Ref<Context>ctx)
+    void        send(Ref<ServerContext>ctx)
     {
         const StatusQ& sq    = gStatusMessages[ctx->status];
         

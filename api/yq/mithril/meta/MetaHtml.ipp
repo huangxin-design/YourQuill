@@ -298,8 +298,12 @@ namespace yq::mithril {
                             out << "<a href=\"" << i.first << "\">" << h << "</a>";
                         } else 
                             out << h;
+                        if(pg->anonymous_posting())
+                            out << "<br><i>anon</i>";
                         if(pg->local_only())
                             out << "<br><i>local</i>";
+                        if(pg->login_required())
+                            out << "<br><i>login'd</i>";
                             
                         //  Only needed when troubleshooting
                         //out << "<br>" << pg->source().file_name() << ":" << pg->source().line();

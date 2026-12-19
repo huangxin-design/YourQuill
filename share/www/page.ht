@@ -18,7 +18,7 @@
 				        <TR>
 				            <TD><input type="text" id="user" /></TD>
 				            <td><input type="password" id="pass" /></td>
-				            <td><button type="button">Login</button></td>
+				            <td><button type="button" id="login">Login</button></td>
 				        </tr>
 				    </TABLE>
 		        </DIV>
@@ -26,7 +26,7 @@
 		            <TABLE>
 				        <TR>
 				            <TD colspan="2"><B><SPAN id="USERNAME">{{USER}}</SPAN></B></TD>
-				            <TD><button type="Logout">Logout</button></TD>
+				            <TD><button type="button" id="logout">Logout</button></TD>
 				        </tr>
 				    </TABLE>
 		        </DIV>
@@ -71,21 +71,9 @@
 	        var isLoggedIn    = {{LOGGED_IN}};
 	        var hasTabbar     = {{HAS_TABBAR}};
 
-            $(document).ready(function(){
-                $("#NoJavascript").hide();
-                $("#weAreLocalUser").hide();
-                if(isLoggedIn){
-                    $("#pleaseLogin").hide();
-                } else {
-                    $("#weAreLoggedIn").hide();                
-                }
-                if(!hasTabbar){
-                    $("#tabbar-hr").hide();
-                    $("#tabbar-row").hide();
-                }
-            });
             {{script}}
 	    </script>
+        <script src="/js/logins.js"></script>
         {{SCRIPTS}}
 	</BODY>
 </HTML>
