@@ -10,7 +10,6 @@ add_library(${PROJECT_NAME} SHARED
     directories.cpp
 
 	atom/atom.cpp
-    
     attribute/attribute.cpp
     
     auth/Authentication.cpp
@@ -23,171 +22,50 @@ add_library(${PROJECT_NAME} SHARED
     bit/Policy.cpp
     
     book/book.cpp
-
     category/category.cpp
-
     character/character.cpp
-
     class/class.cpp
-    
     db/DBUtils.cpp
-    
     directory/directory.cpp
-
     document/document.cpp
-    
-    doodle/Doodle.cpp
-    doodle/DoodleArg.cpp
-    doodle/DoodleCDB.cpp
-    doodle/DoodleHtml.cpp
-    doodle/DoodleJson.cpp
-    doodle/DoodlePost.cpp
-    doodle/DoodleProvider.cpp
-    doodle/DoodleSearch.cpp
-    
+    doodle/doodle.cpp
     entity/entity.cpp
-    
     enum/enums.cpp
-    
     event/event.cpp
-    
     field/field.cpp
-    
     file/FileSpec.cpp
-    
     folder/folder.cpp
-    
     fragment/fragment.cpp
-    
     game/game.cpp
-
     graphviz/graphviz.cpp
-    
     group/group.cpp
-    
     html/Html.cpp
     html/Post.cpp
     html/XEntry.cpp
-
     id/id.cpp
     id/id_auto.cpp
-    
-    image/Image.cpp
-    image/ImageArg.cpp
-    image/ImageCDB.cpp
-    image/ImageHtml.cpp
-    image/ImageJson.cpp
-    image/ImagePost.cpp
-    image/ImageProvider.cpp
-    image/ImageSearch.cpp
-    
+    image/image.cpp
     io/StdObject.cpp
-    
     ipc/DirWatcher.cpp
     ipc/ipcSocket.cpp
-    
-    leaf/Leaf.cpp
-    leaf/LeafArg.cpp
-    leaf/LeafCDB.cpp
-    leaf/LeafData.cpp
-    leaf/LeafFile.cpp
-    leaf/LeafHtml.cpp
-    leaf/LeafJson.cpp
-    leaf/LeafPost.cpp
-    leaf/LeafProvider.cpp
-    leaf/LeafSearch.cpp
-    #leaf/LeafUpdate.cpp
-    
-    meta/Meta.cpp
-    meta/MetaArgArg.cpp
-    meta/MetaCDB.cpp
-    meta/MetaHtml.cpp
-    meta/MetaMethodArg.cpp
-    meta/MetaObjectArg.cpp
-    meta/MetaOperatorArg.cpp
-    meta/MetaPropertyArg.cpp
-    meta/MetaTypeArg.cpp
-    
+    leaf/leaf.cpp
+    meta/meta.cpp
     novel/novel.cpp
-    
     notify/notify.cpp
-    
     organization/organization.cpp
-    
     place/place.cpp
-    
-    quill/QuillData.cpp
-    quill/QuillFile.cpp
-    
-    root/Root.cpp
-    root/RootArg.cpp
-    root/RootCDB.cpp
-    root/RootHtml.cpp
-    root/RootJson.cpp
-    root/RootPost.cpp
-    root/RootProvider.cpp
-    root/RootSearch.cpp
-    
+    quill/quill.cpp
+    root/root.cpp
     rule/Action.cpp
     rule/Constraint.cpp
     rule/Rule.cpp
     rule/Trigger.cpp
-    
-    style/Style.cpp
-    style/StyleArg.cpp
-    style/StyleCDB.cpp
-    style/StyleData.cpp
-    style/StyleFile.cpp
-    style/StyleHtml.cpp
-    style/StyleJson.cpp
-    style/StylePost.cpp
-    style/StyleProvider.cpp
-    style/StyleSearch.cpp
-    
-    tag/Tag.cpp
-    tag/TagArg.cpp
-    tag/TagCDB.cpp
-    tag/TagData.cpp
-    tag/TagFile.cpp
-    tag/TagHtml.cpp
-    tag/TagJson.cpp
-    tag/TagPost.cpp
-    tag/TagProvider.cpp
-    tag/TagSearch.cpp
-    
-    thing/Thing.cpp
-    thing/ThingArg.cpp
-    thing/ThingCDB.cpp
-    thing/ThingHtml.cpp
-    thing/ThingJson.cpp
-    thing/ThingPost.cpp
-    thing/ThingProvider.cpp
-    thing/ThingSearch.cpp
-    
-    user/User.cpp
-    user/UserArg.cpp
-    user/UserCDB.cpp
-    user/UserData.cpp
-    user/UserFile.cpp
-    user/UserHtml.cpp
-    user/UserJson.cpp
-    user/UserPost.cpp
-    user/UserProvider.cpp
-    user/UserSearch.cpp
-    
+    style/style.cpp
+    tag/tag.cpp
+    thing/thing.cpp
+    user/user.cpp
     util/Markdown.cpp
-    
-    value/Value.cpp
-    value/ValueArg.cpp
-    value/ValueCDB.cpp
-    value/ValueData.cpp
-    value/ValueFile.cpp
-    value/ValueHtml.cpp
-    value/ValueJson.cpp
-    value/ValuePost.cpp
-    value/ValueProvider.cpp
-    value/ValueSearch.cpp
-    
+    value/value.cpp
     web/PageTemplate.cpp
     web/Template.cpp
     web/TypedBytes.cpp
