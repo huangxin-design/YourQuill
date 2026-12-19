@@ -1,0 +1,16 @@
+////////////////////////////////////////////////////////////////////////////////
+//
+//  YOUR QUILL
+//
+////////////////////////////////////////////////////////////////////////////////
+
+// Auto-generated file
+
+#include "Entity.ipp"
+#include "EntityArg.ipp"
+#include "EntityCDB.ipp"
+#include "EntityHtml.ipp"
+#include "EntityJson.ipp"
+#include "EntityPost.ipp"
+#include "EntityProvider.ipp"
+#include "EntitySearch.ipp"

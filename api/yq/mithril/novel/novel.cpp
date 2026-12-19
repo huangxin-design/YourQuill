@@ -1,0 +1,16 @@
+////////////////////////////////////////////////////////////////////////////////
+//
+//  YOUR QUILL
+//
+////////////////////////////////////////////////////////////////////////////////
+
+// Auto-generated file
+
+#include "Novel.ipp"
+#include "NovelArg.ipp"
+#include "NovelCDB.ipp"
+#include "NovelHtml.ipp"
+#include "NovelJson.ipp"
+#include "NovelPost.ipp"
+#include "NovelProvider.ipp"
+#include "NovelSearch.ipp"

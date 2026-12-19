@@ -1,0 +1,16 @@
+////////////////////////////////////////////////////////////////////////////////
+//
+//  YOUR QUILL
+//
+////////////////////////////////////////////////////////////////////////////////
+
+// Auto-generated file
+
+#include "Event.ipp"
+#include "EventArg.ipp"
+#include "EventCDB.ipp"
+#include "EventHtml.ipp"
+#include "EventJson.ipp"
+#include "EventPost.ipp"
+#include "EventProvider.ipp"
+#include "EventSearch.ipp"

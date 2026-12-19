@@ -1,0 +1,16 @@
+////////////////////////////////////////////////////////////////////////////////
+//
+//  YOUR QUILL
+//
+////////////////////////////////////////////////////////////////////////////////
+
+// Auto-generated file
+
+#include "Place.ipp"
+#include "PlaceArg.ipp"
+#include "PlaceCDB.ipp"
+#include "PlaceHtml.ipp"
+#include "PlaceJson.ipp"
+#include "PlacePost.ipp"
+#include "PlaceProvider.ipp"
+#include "PlaceSearch.ipp"
