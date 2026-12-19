@@ -9,16 +9,7 @@ project(yq_mithril)
 add_library(${PROJECT_NAME} SHARED
     directories.cpp
 
-    atom/Atom.cpp
-    atom/AtomArg.cpp
-    atom/AtomCDB.cpp
-    atom/AtomHtml.cpp
-    atom/AtomJson.cpp
-    atom/AtomPost.cpp
-    atom/AtomProvider.cpp
-    atom/AtomSearch.cpp
-    atom/AtomSpec.cpp
-    #atom/AtomUpdate.cpp
+	atom/atom.cpp
     
     attribute/Attribute.cpp
     attribute/AttributeArg.cpp
