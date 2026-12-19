@@ -11,14 +11,7 @@ add_library(${PROJECT_NAME} SHARED
 
 	atom/atom.cpp
     
-    attribute/Attribute.cpp
-    attribute/AttributeArg.cpp
-    attribute/AttributeCDB.cpp
-    attribute/AttributeDiff.cpp
-    attribute/AttributeHtml.cpp
-    attribute/AttributeJson.cpp
-    attribute/AttributeProvider.cpp
-    attribute/AttributeSearch.cpp
+    attribute/attribute.cpp
     
     auth/Authentication.cpp
     auth/AutoAccept.cpp
