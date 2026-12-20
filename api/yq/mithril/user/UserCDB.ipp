@@ -314,7 +314,7 @@ namespace yq::mithril::cdb {
         }
         
         User::SharedFile  td = std::make_shared<User::File>();
-        if(!td->load(std::move(ch), fp)){
+        if(td->load(std::move(ch), fp) != std::error_code()){
             yError() << "Unable to parse user file: " << fp;
             return User::SharedFile();
         }
