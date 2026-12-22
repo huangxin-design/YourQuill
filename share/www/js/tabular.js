@@ -88,7 +88,8 @@ var dataTable		= nonnull([
 	placeTable,
 	rootTable,
 	tagTable,
-	thingTable
+	thingTable,
+    document.getElementById("DataTable")
 ]);
 
 var classFilters	= document.getElementById("ClassFilters");

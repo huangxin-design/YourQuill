@@ -40,4 +40,25 @@ namespace yq::mithril {
         return true;
     }
     
+    template <typename T, typename LookupFN, typename AllFN, typename EraseFN>
+    bool search(WebSearcher<T>& ws, std::initializer_list<std::string_view> k, LookupFN lookup, AllFN all, EraseFN erase)
+    {
+        std::string s   = ws.ctx.find_query(k);
+        if(s.empty())
+            return false;
+            
+        auto   x   = lookup(s);
+        if(x){
+            if(ws.first && ws.data.empty()){
+                ws.data     = all(x);
+            } else {
+                std::erase_if(ws.data, [x,erase](T y) -> bool {
+                    return erase(x,y);
+                });
+            }
+        } else
+            ws.data.clear();
+        ws.first    = false;
+        return true;
+    }
 }

@@ -51,6 +51,8 @@ function thumbnail(x, icon, obj = false)
 class Obj {
 	constructor(pn, arg=false)
 	{
+        this.curl   = false;
+        this.ctitle = null;
         if(arg == false){
             this.id     = 0;
             this.key	= '';
@@ -129,7 +131,10 @@ class Obj {
     }
     
     title(){
-        return this.key;
+        if(this.ctitle != null)
+            return this.ctitle;
+        else 
+            return this.key;
     }
     
     brief(){
@@ -137,7 +142,7 @@ class Obj {
     }
     
     url(){
-        return false;
+        return this.curl;
     }
 };
 

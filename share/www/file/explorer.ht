@@ -1,0 +1,79 @@
+#! File Explorer
+
+<input id="ColumnSlider" type="range" min="1" max="10" value="3"/>
+<table id="DataTable">
+    <tr><td> LOADING...
+</table>
+
+<script src="/js/tabular.js"></script>
+<script src="/js/documents.js"></script>
+<script src="/js/folders.js"></script>
+
+<script>
+    var   titleH1       = document.getElementById("title")
+    const params        = new URLSearchParams(window.location.search);
+    var   folderID      = params.get('folder');
+    var   parentData    = null;
+    if((folderID == null) || (folderID == "")){
+        folderID      = 1;
+    } else {
+        folderID      = parseInt(folderID);
+    }
+    var folder      = null;
+    var upfolder    = null;
+    
+    if(folderID == 1){
+        titleH1.innerText = "File Explorer (/)";
+        reload();
+    } else {
+        fetch(pathRewrite(window.location, "/api/folder", "id=" + folderID))
+            .then((response) => response.json())
+            .then((data) =>  {
+            
+            folder = new Folder(data);
+
+            let newTitle = "File Explorer (/" + folder.key + ")";
+            titleH1.innerText = newTitle;
+            document.title  = newTitle;
+
+            fetch(pathRewrite(window.location, "/api/folder", "id=" + folder.data.parent))
+                .then((response) => response.json())
+                .then((data2) =>  {
+                
+                upfolder = new Folder(data2);
+                upfolder.ctitle    =  "(parent)";
+                upfolder.curl  = "/file/explorer?folder=" + upfolder.id;
+
+                reload();
+            });
+        });
+    }
+    
+    async function reload(){
+        
+        await fetch(pathRewrite(window.location, "/api/folders_and_documents", "folder=" + folderID))
+            .then((response) => response.json())
+            .then((data) =>  {
+
+            folderList  = toFolders(data.folders);
+            docList     = toDocuments(data.documents);
+            
+            for(const n in folderList){
+                folderList[n].curl  = "/file/explorer?folder=" + folderList[n].id;
+            }
+            
+            dataArray   = [];
+            if(upfolder != null){
+                dataArray  = [ upfolder ];
+            } else
+                dataArray   = [];
+            if(folderList.length > 0)
+                dataArray  = dataArray.concat(folderList);
+            if(docList.length > 0)
+                dataArray  = dataArray.concat(docList);
+            
+            relayout();
+        });
+    }
+
+</script>

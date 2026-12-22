@@ -77,7 +77,7 @@ using namespace yq::mithril::html;
 #include "p/document.ipp"
 #include "p/doodle.ipp"
 #include "p/editor.ipp"
-#include "p/explorer.ipp"
+//#include "p/explorer.ipp"
 #include "p/field.ipp"
 #include "p/folder.ipp"
 #include "p/fragment.ipp"
@@ -169,7 +169,7 @@ namespace {
         reg_document_pages();
         reg_doodle_pages();
         reg_editor_pages();
-        reg_explorer_pages();
+        //reg_explorer_pages();
         reg_field_pages();
         reg_folder_pages();
         reg_fragment_pages();
@@ -216,6 +216,7 @@ namespace {
         reg_webtemplate("/dev", wksp::shared("www/developer.ht"sv)).source(".developer");
         reg_webpage("/dev/**", wksp::shared_all("www/dev"sv));
         
+        reg_webtemplate("/file/explorer", wksp::shared("www/file/explorer.ht"sv));
         reg_webtemplate("/files", wksp::shared("www/files.ht"sv));
         reg_webtemplate("/help", wksp::shared("www/help.ht"sv));
         reg_webpage("/beta/**", make_dir_set(".beta"sv, "www/beta"sv));
