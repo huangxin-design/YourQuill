@@ -1,4 +1,7 @@
-var attrTable  = document.getElementById("AttributeTable");
+var attrTable   = document.getElementById("AttributeTable");
+var headerTable = null;
+
+var contextDiv  = null;
 
 // If present... table of iamges...
 var images  = document.getElementById("images");
@@ -57,21 +60,30 @@ function keyValue(table, key, value, id=null) {
 }
 
 function atomHeader(data, done=emptyLambda) {
-    let ah  = document.getElementById("AtomHeader");
-    if(ah == null)
-        return;
-    ah.innerHtml = '';  // clear
-    keyValue(ah, 'ID', ID);
-    keyValue(ah, 'Key', data.key);
-    keyValue(ah, 'Brief', data.brief());
-    keyValue(ah, 'Classes', '', 'AtomClasses');
+    if(headerTable == null){
+        headerTable  = document.getElementById("AtomHeader");
+        if(headerTable == null){
+            let ad  = document.getElementById("Header");
+            if(ad == null)
+                return;
+            headerTable   = document.createElement("table");
+            headerTable.setAttribute("id", "AtomHeader");
+            ad.appendChild(headerTable);
+        }
+    }
+    
+    headerTable.replaceChildren();  // clear
+    keyValue(headerTable, 'ID', ID);
+    keyValue(headerTable, 'Key', data.key);
+    keyValue(headerTable, 'Brief', data.brief());
+    keyValue(headerTable, 'Classes', '', 'AtomClasses');
 
     let url = pathRewrite(window.location, "/api/classes", "atom=" + ID);
     fetch(url)
         .then((response) => response.json())
         .then((data) =>  {
             let x = document.getElementById('AtomClasses');
-            x.innerHtml = '';
+            x.replaceChildren();
             
             classList = toClasses(data.classes);
 
@@ -104,7 +116,6 @@ function atomHeader(data, done=emptyLambda) {
                 if(k == 'Place')
                     u = '/Place';
 
-                console.log(k);
                 if(u != null){
                     a = document.createElement('a');
                     a.setAttribute('href', pathRewrite(window.location, u, "id="+ID));
@@ -133,47 +144,99 @@ function atomAttributes(done = renderAttributes){
 }
 
 function renderAttributes(attrList){
-    if(attrTable == null)
-        return;
-    attrTable.innerHtml = '';
+    if(attrTable == null){
+        let ad  = document.getElementById("Attributes");
+        if(ad == null)
+            return;
 
+        let spn  = document.createElement("span");
+        spn.setAttribute("id", "AttributeSpan");
+        spn.style.display   = "inline";
+        ad.appendChild(spn);
+        
+        let h2  = document.createElement("H2");
+        h2.innerText    = "Attributes";
+        h2.style.display    = "inline";
+        ad.appendChild(h2);
+        
+        let adiv    = document.createElement("div");
+        adiv.setAttribute("id", "AttributeDiv");
+        ad.appendChild(adiv);
+        
+        attrTable   = document.createElement("table");
+        attrTable.setAttribute("id", "AttributeTable");
+        adiv.appendChild(attrTable);
+        
+        new ToggledVisibility("AttributeSpan", "AttributeDiv");
+    }
+    attrTable.replaceChildren();
     for( const n in attrList){
         keyValue(attrTable, attrList[n].key, attrList[n].value);
     }
 }
 
+function ensureAtomContext() {
+    if(contextDiv == null){
+        contextDiv  = document.getElementById("AtomContext");
+        if(contextDiv == null){
+            cdiv    = document.getElementById("Context");
+            if(cdiv == null){
+                console.log("No context (try 3) -- abort");
+                return ;
+            }
+            cdiv.replaceChildren();
+            
+            let spn    = document.createElement("span");
+            spn.setAttribute("id", "ContextSpan");
+            spn.style.display   = "inline";
+            cdiv.appendChild(spn);
+            
+            let h2  = document.createElement("H2");
+            h2.innerText    = "Context";
+            h2.style.display    = "inline";
+            cdiv.appendChild(h2);
+            
+            contextDiv  = document.createElement("div");
+            contextDiv.setAttribute("id", "ContextDiv");
+            cdiv.appendChild(contextDiv);
+            
+            new ToggledVisibility("ContextSpan", "ContextDiv");
+        }
+    }
+}
+
 
 function atomContext(done = emptyLambda){
-    let ctx     = document.getElementById("AtomContext");
-    if(ctx == null)
+    ensureAtomContext();
+    if(contextDiv == null)
         return;
 
     if(ID == null){
-        ctx.innerText = "No ID<";
+        contextDiv.innerText = "No ID!";
         return;
     }
-    console.log(pageData);
+
     if(pageData.data.leaf){
-        ctx.innerText = "loading....";
+        contextDiv.innerText = "loading....";
         let url = pathRewrite(window.location, "/api/leaf/data", "leaf=" + pageData.data.leaf);
-        console.log(url);
+
         fetch(url)
             .then((response) => response.json())
             .then((data) =>  {
-                console.log(data);
                 writeAtomContext(data.context);
             }
         );
     } else {
-        ctx.innerText = "Not something with context";
+        contextDiv.innerText = "Not something with context";
     }
     
 }
 
 function writeAtomContext(contextList) {
-    let ctx     = document.getElementById("AtomContext");
-    ctx.innerText = '';
+    
+    ensureAtomContext();
+    contextDiv.replaceChildren();
     for(const n in contextList){
-        ctx.innerText += contextList[n].data;
+        contextDiv.innerText += contextList[n].data;
     }
 }

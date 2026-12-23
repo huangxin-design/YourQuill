@@ -193,3 +193,60 @@ function nonnull(items){
 	return null;
 }
 
+
+    class ToggledVisibility {
+        constructor (spnID, divID, onoff=0){
+            this.span = document.getElementById(spnID);
+            if(this.span == null)
+                return;
+            this.div = document.getElementById(divID);
+            if(this.div == null)
+                return;
+
+            this.closedIcon = document.createElement("img");
+            this.closedIcon.setAttribute("src", "/img/right.svg");
+            this.closedIcon.setAttribute("class", "button");
+            this.closedIcon.setAttribute("alt", "closed");
+
+            this.openIcon = document.createElement("img");
+            this.openIcon.setAttribute("src", "/img/down.svg");
+            this.openIcon.setAttribute("class", "button");
+            this.openIcon.setAttribute("alt", "open");
+
+            this.span.prepend(this.closedIcon);
+            this.span.prepend(this.openIcon);
+        
+            if(onoff){
+                this.open();
+            } else {
+                this.close();
+            }
+        
+            this.closedIcon.addEventListener("click", () => {
+                this.open();
+            });
+            
+            this.openIcon.addEventListener("click", () => {
+                this.close();
+            });
+
+        }
+        
+        open()
+        {
+            this.closedIcon.style.display  = "none";
+            this.openIcon.style.display    = "inline";
+            this.div.style.display         = "block";
+        }
+        
+        close()
+        {
+            this.closedIcon.style.display  = "inline";
+            this.openIcon.style.display    = "none";
+            this.div.style.display         = "none";
+        }
+    };
+    
+    
+    
+    

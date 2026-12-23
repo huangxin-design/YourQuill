@@ -18,6 +18,12 @@ IMG.nh {
     max-height: 1.5em;
 }
 
+img.button {
+    vertical-align: middle;
+    max-width: 2em;
+    max-height: 1.5em;
+}
+
 TABLE.attrs {
     outline-style:groove;
     width:30%;

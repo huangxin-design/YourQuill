@@ -1,0 +1,21 @@
+#! Thing
+
+<div id="Header" ></div>
+<div id="Attributes" ></div>
+<div id="Context" ></div>
+
+<script src="/js/things.js"></script>
+<script src="/js/classes.js"></script>
+<script src="/js/details.js"></script>
+<script>
+    var thing = run("/api/thing", (data) => {
+        return new Thing(data);
+    }, firstLoad);
+    
+    function firstLoad(thing){
+        atomHeader(thing);
+        atomAttributes();
+        atomContext();
+    }
+</script>
+

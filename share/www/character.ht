@@ -1,16 +1,19 @@
 #! (No Character)
 
+<style>
+</style>
+
 <img class="bio" id="bioImage" width="30%" align="right" />
 
-<table id="AtomHeader" >
-</table>
+<div id="Header" ></div>
+<div id="Attributes" ></div>
+<div id="FamilyTree" ></div>
 
-<h2>Attributes</h2>
-<table id="AttributeTable" ></table>
-<h2>Family Tree</h2>
-<div id="familyTree" />
-<h2>Context</h2>
-<div id="AtomContext" ></div>
+<h2><span id="FamilyTreeSpan" />Family Tree</h2>
+<div id="FamilyTreeDiv" >
+</div>
+
+<div id="Context" ></div>
 
 <script src="/js/characters.js"></script>
 <script src="/js/classes.js"></script>
@@ -25,5 +28,7 @@
         atomAttributes();
         atomContext();
     }
+    
+    new ToggledVisibility("FamilyTreeSpan", "FamilyTreeDiv");
 </script>
 
