@@ -10,6 +10,7 @@ var layout			= TableLayout.VertFirst;
 
 var atomList		= [];
 var bookList		= [];
+var catList         = [];
 var charList		= [];
 var classList		= [];
 var dirList			= [];
@@ -27,6 +28,7 @@ var placeList		= [];
 var rootList		= [];
 var tagList			= [];
 var thingList		= [];
+var userList        = [];
 
 	// Controls...
 
@@ -51,6 +53,7 @@ if(colSlider != null){
 	// Data tables
 const atomTable		= document.getElementById("AtomTable");
 const bookTable		= document.getElementById("BookTable");
+const catTable      = document.getElementById("CategoryTable");
 const charTable		= document.getElementById("CharacterTable");
 const classTable	= document.getElementById("ClassTable");
 const dirTable		= document.getElementById("DirectoryTable");
@@ -68,10 +71,12 @@ const placeTable	= document.getElementById("PlaceTable");
 const rootTable		= document.getElementById("RootTable");
 const tagTable		= document.getElementById("TagTable");
 const thingTable	= document.getElementById("ThingTable");
+const userTable     = document.getElementById("UserTable");
 
 var dataTable		= nonnull([ 
 	atomTable, 
 	bookTable, 
+    catTable,
 	charTable, 
 	classTable, 
 	dirTable, 
@@ -89,6 +94,7 @@ var dataTable		= nonnull([
 	rootTable,
 	tagTable,
 	thingTable,
+    userTable,
     document.getElementById("DataTable")
 ]);
 
@@ -146,6 +152,20 @@ function reloadBooks(){
 	);
 }
 
+
+function reloadCategories(){
+	fetch(pathRewrite(window.location, "/api/categories"))
+		.then((response) => response.json())
+		.then((data) => 
+		{
+			catList            = toCategories(data.categories);
+			if(dataTable == catTable){
+				dataArray		= catList;
+				relayout();
+			}
+		}
+	);
+}
 
 function reloadCharacters(){
 	fetch(pathRewrite(window.location, "/api/characters"))
@@ -399,4 +419,17 @@ function reloadThings(){
 }
 
 
+function reloadUsers(){
+	fetch(pathRewrite(window.location, "/api/users"))
+		.then((response) => response.json())
+		.then((data) => 
+		{
+			userList            = toUsers(data.users);
+			if(dataTable == userTable){
+				dataArray		= userList;
+				relayout();
+			}
+		}
+	);
+}
 

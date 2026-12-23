@@ -250,3 +250,40 @@ function nonnull(items){
     
     
     
+
+function clickGraph(divID, title, graphID, onoff=0){
+    if(divID == null)
+        return;
+    let div = document.getElementById(divID);
+    if(div == null){
+        console.log("Bad element!");
+        return;
+    }
+    
+    let spnID   = divID + "Span";
+    let spn = document.createElement("span");
+    spn.setAttribute("id", spnID);
+    spn.style.display   = "inline";
+    div.appendChild(spn);
+    
+    let h2  = document.createElement("h2");
+    h2.innerText    = title;
+    h2.style.display    = "inline";
+    div.appendChild(h2);
+    
+    
+    let miniID  = divID + "Div";
+    let miniDiv = document.createElement("div");
+    miniDiv.setAttribute("id", miniID);
+    div.appendChild(miniDiv);
+   
+    new ToggledVisibility(spnID, miniID, onoff);
+    if(graphID == 0){
+        miniDiv.innerText   = "(no graph specified)";
+        return;
+    }
+   
+    miniDiv.innerText   = "(pending)";
+   
+}
+

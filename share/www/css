@@ -18,6 +18,12 @@ IMG.nh {
     max-height: 1.5em;
 }
 
+IMG.subnh {
+    vertical-align: middle;
+    max-width: 1.6em;
+    max-height: 1.2em;
+}
+
 img.button {
     vertical-align: middle;
     max-width: 2em;
@@ -60,6 +66,7 @@ TR.nh {
 
 TD.nh-icon {
     text-align: center;
+    font-size: 200%;
 }
 
 TD.nh-link {
@@ -67,6 +74,20 @@ TD.nh-link {
 }
 
 td.nh-link a {
+    color: var(--background-color);
+}
+
+TD.nh-subicon {
+    font-size: 160%;
+    text-align: center;
+    padding-left: 1em;
+}
+
+TD.nh-sublink {
+    padding-left: 1em;
+}
+
+td.nh-sublink a {
     color: var(--background-color);
 }
 
@@ -153,6 +174,11 @@ TABLE.info {
 
 TD.icon {
     font-size: 400%;
+    text-align: center;
+}
+
+TD.subicon {
+    padding-left: 1em;
     text-align: center;
 }
 

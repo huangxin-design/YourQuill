@@ -1,0 +1,12 @@
+#! Users
+
+<input id="ColumnSlider" type="range" min="1" max="10" value="3"/>
+<table id="UserTable">
+    <tr><td> LOADING...
+</table>
+
+<script src="/js/users.js"></script>
+<script src="/js/tabular.js"></script>
+<script>
+	reloadUsers();
+</script>

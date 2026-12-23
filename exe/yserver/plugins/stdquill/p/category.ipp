@@ -187,5 +187,8 @@ namespace {
                 reg_webpage<p_dev_category_classes>("/dev/category/classes").argument("id", "Category ID").label("Classes"),
                 reg_webpage<p_dev_category_fields>("/dev/category/fields").argument("id", "Category ID").label("Fields")
             });
+
+            reg_webtemplate("/categories", wksp::shared("www/categories.ht"sv));
+            reg_webtemplate("/category", wksp::shared("www/category.ht"sv));
         }
 }

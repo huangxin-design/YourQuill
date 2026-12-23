@@ -215,5 +215,8 @@ namespace {
                 .argument("id", "User id (number)")
             ;
             reg_webpage<p_dev_users>("/dev/users");
+
+            reg_webtemplate("/user", wksp::shared("www/user.ht"sv));
+            reg_webtemplate("/users", wksp::shared("www/users.ht"sv));
         }
 }

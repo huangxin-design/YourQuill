@@ -50,7 +50,7 @@ namespace {
     //      PAGES
     //  -----------------------------------------------------------------------
     
-
+#if 0
         void p_class(WebHtml& h)
         {
             Class x = class_(h);
@@ -70,6 +70,7 @@ namespace {
             h.title() << cdb::plural(x);
             h << "TODO!";
         }
+#endif
 
     //  -----------------------------------------------------------------------
     //      ADMIN
@@ -330,11 +331,12 @@ namespace {
                 .description("Lists out classes according to search criteria, or ALL classes by default")
             ;
 
-            reg_webgroup({
-                reg_webpage<p_class>("/class").argument("ID", "Class ID").label("Overview"),
-                reg_webpage<p_class_atoms>("/class/atoms").argument("ID", "Class ID").label("Atoms")
-            });
+            //reg_webgroup({
+                //reg_webpage<p_class>("/class").argument("ID", "Class ID").label("Overview"),
+                //reg_webpage<p_class_atoms>("/class/atoms").argument("ID", "Class ID").label("Atoms")
+            //});
 
+            reg_webtemplate("/class", wksp::shared("www/class.ht"sv));
             reg_webtemplate("/classes", wksp::shared("www/classes.ht"sv));
 
             reg_webgroup({
