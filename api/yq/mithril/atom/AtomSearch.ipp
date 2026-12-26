@@ -54,10 +54,13 @@ namespace yq::mithril {
     AtomVector  search(WebContext&ctx, atom_k)
     {
         WebSearcher<Atom>   ws(ctx);
+        
         search(ws, TAG);
         search(ws, CLASS);
         if(ws.first && ws.data.empty())
             ws.data  = cdb::all_atoms(Sorted::YES);
+            
+        
         return ws.data;
     }
 }

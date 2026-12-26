@@ -4,6 +4,8 @@
 	th.filters { text-align: left; }
 </style>
 
+<div id="FilterBar" />
+
 <table>
 <tr><th class="filters">Columns:</th><td><input id="ColumnSlider" type="range" min="1" max="10" value="3"/>
 <tr><th class="filters">Add:</th><td><button>Class</button><button>Field</button></td>
@@ -13,6 +15,7 @@
 	<tr><td> LOADING...
 </table>
 
+<script src="/js/filter.js"></script>
 <script src="/js/atoms.js"></script>
 <script src="/js/classes.js"></script>
 <script src="/js/tabular.js"></script>

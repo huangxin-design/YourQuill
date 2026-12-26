@@ -21,6 +21,7 @@ namespace yq::mithril {
     };
 }
 
+YQ_ATOM_TYPE(yq::mithril::Thing)
 YQ_TYPE_DECLARE(yq::mithril::Thing)
 YQ_TYPE_DECLARE(yq::mithril::ThingSet)
 YQ_TYPE_DECLARE(yq::mithril::ThingVector)

@@ -18,6 +18,7 @@
 #include <yq/meta/TypeMetaWriter.hpp>
 #include <yq/meta/Init.hpp>
 #include <yq/mithril/notify/Notifier.hxx>
+#include <yq/text/match.hpp>
 
 YQ_TYPE_IMPLEMENT(yq::mithril::Atom)
 YQ_TYPE_IMPLEMENT(yq::mithril::AtomSet)
@@ -97,5 +98,19 @@ namespace yq::mithril {
     YQ_INVOKE(reg_atom_meta();)
 
     template class Notifier<const Atom::Diff&>;
+
+    bool         Atom::key_greater(Atom a, Atom b)
+    {
+        std::string ka  = cdb::key(a);
+        std::string kb  = cdb::key(b);
+        return is_less_igCase(kb,ka);
+    }
+
+    bool         Atom::key_less(Atom a, Atom b)
+    {
+        std::string ka  = cdb::key(a);
+        std::string kb  = cdb::key(b);
+        return is_less_igCase(ka,kb);
+    }
 }
 
