@@ -77,7 +77,7 @@ namespace yq::mithril {
         search(ws, ROOT);
         search(ws, PARENT);
         if(ws.first && ws.data.empty())
-            ws.data  = cdb::all_directories(Sorted::YES);
+            ws.data  = cdb::all_directories(Sorted(Sorted::YES));
         return ws.data;
     }
 }

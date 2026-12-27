@@ -31,7 +31,7 @@ namespace yq::mithril {
             }
         } else
             ws.data.clear();
-        ws.first    = true;
+        ws.first    = false;
         return true;
     }
     

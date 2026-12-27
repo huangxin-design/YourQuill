@@ -36,7 +36,8 @@ namespace yq::mithril {
             }
         } else
             ws.data.clear();
-        ws.first    = true;
+        // An empty result is still a filtered result.
+        ws.first    = false;
         return true;
     }
     
