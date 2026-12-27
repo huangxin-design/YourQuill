@@ -17,7 +17,7 @@ namespace yq::mithril::cdb {
     
     size_t                  all_graphvizs_count()
     {
-        static thread_local CacheQuery s("SELECT COUNT(1) FROM Graphs");
+        static thread_local CacheQuery s("SELECT COUNT(1) FROM Graphvizs");
         return s.size();
     }
     
@@ -41,19 +41,19 @@ namespace yq::mithril::cdb {
     
     ByteArray               dot_bytes(Graphviz g)
     {
-        static thread_local CacheQuery s("SELECT dot FROM Graphs WHERE id=?");
+        static thread_local CacheQuery s("SELECT dot FROM Graphvizs WHERE id=?");
         return s.bytes(g.id);
     }
     
     size_t                  dot_size(Graphviz g)
     {
-        static thread_local CacheQuery s("SELECT LENGTH(dot) FROM Graphs WHERE id=?");
+        static thread_local CacheQuery s("SELECT LENGTH(dot) FROM Graphvizs WHERE id=?");
         return s.size(g.id);
     }
 
     std::string             dot_text(Graphviz g)
     {
-        static thread_local CacheQuery s("SELECT dot FROM Graphs WHERE id=?");
+        static thread_local CacheQuery s("SELECT dot FROM Graphvizs WHERE id=?");
         return s.str(g.id);
     }
     
@@ -64,7 +64,7 @@ namespace yq::mithril::cdb {
     
     bool                    exists_graphviz(uint64_t i)
     {
-        static thread_local CacheQuery s("SELECT 1 FROM Graphs WHERE id=? LIMIT 1");
+        static thread_local CacheQuery s("SELECT 1 FROM Graphvizs WHERE id=? LIMIT 1");
         return s.present(i);
     }
     
@@ -75,19 +75,19 @@ namespace yq::mithril::cdb {
     
     ByteArray               html_bytes(Graphviz g)
     {
-        static thread_local CacheQuery s("SELECT html FROM Graphs WHERE id=?");
+        static thread_local CacheQuery s("SELECT html FROM Graphvizs WHERE id=?");
         return s.bytes(g.id);
     }
 
     size_t                  html_size(Graphviz g)
     {
-        static thread_local CacheQuery s("SELECT LENGTH(html) FROM Graphs WHERE id=?");
+        static thread_local CacheQuery s("SELECT LENGTH(html) FROM Graphvizs WHERE id=?");
         return s.size(g.id);
     }
 
     std::string             html_text(Graphviz g)
     {
-        static thread_local CacheQuery s("SELECT html FROM Graphs WHERE id=?");
+        static thread_local CacheQuery s("SELECT html FROM Graphvizs WHERE id=?");
         return s.str(g.id);
     }
     
@@ -98,25 +98,25 @@ namespace yq::mithril::cdb {
     
     std::string             name(Graphviz g)
     {
-        static thread_local CacheQuery s("SELECT name FROM Graphs WHERE id=?");
+        static thread_local CacheQuery s("SELECT name FROM Graphvizs WHERE id=?");
         return s.str(g.id);
     }
     
     ByteArray               svg_bytes(Graphviz g)
     {
-        static thread_local CacheQuery s("SELECT svg FROM Graphs WHERE id=?");
+        static thread_local CacheQuery s("SELECT svg FROM Graphvizs WHERE id=?");
         return s.bytes(g.id);
     }
 
     size_t                  svg_size(Graphviz g)
     {
-        static thread_local CacheQuery s("SELECT LENGTH(svg) FROM Graphs WHERE id=?");
+        static thread_local CacheQuery s("SELECT LENGTH(svg) FROM Graphvizs WHERE id=?");
         return s.size(g.id);
     }
 
     std::string             svg_text(Graphviz g)
     {
-        static thread_local CacheQuery s("SELECT svg FROM Graphs WHERE id=?");
+        static thread_local CacheQuery s("SELECT svg FROM Graphvizs WHERE id=?");
         return s.str(g.id);
     }
 }

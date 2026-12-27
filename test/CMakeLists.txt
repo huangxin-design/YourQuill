@@ -29,3 +29,4 @@ macro(mithtest name)
 endmacro()
 
 mithtest(graphviz_builder)
+target_compile_definitions(test_graphviz_builder PRIVATE YQ_GRAPHVIZ_SQL="${CMAKE_CURRENT_SOURCE_DIR}/../share/db/graphviz.sql")
