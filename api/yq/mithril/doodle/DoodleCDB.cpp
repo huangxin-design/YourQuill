@@ -29,7 +29,10 @@ namespace yq::mithril::cdb {
     
     DoodleVector        all_doodles(Sorted sorted)
     {
-        static thread_local CacheQuery qs("SELECT id FROM " TBL_DOODLES " ORDER BY k");
+        static thread_local CacheQuery qs("SELECT d.id FROM " TBL_DOODLES " d"
+                                         " LEFT JOIN " TBL_FRAGMENTS " f ON f.id=d.id"
+                                         " LEFT JOIN " TBL_DOCUMENTS " doc ON doc.id=f.document"
+                                         " ORDER BY doc.k, d.id");
         static thread_local CacheQuery qu("SELECT id FROM " TBL_DOODLES "");
         CacheQuery& s = sorted ? qs : qu;
         return s.vec<Doodle>();

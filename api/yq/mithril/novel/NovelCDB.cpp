@@ -29,7 +29,10 @@ namespace yq::mithril::cdb {
     
     std::vector<Novel>        all_novels(Sorted sorted)
     {
-        static thread_local CacheQuery qs("SELECT id FROM " TBL_NOVELS " ORDER BY k");
+        static thread_local CacheQuery qs("SELECT n.id FROM " TBL_NOVELS " n"
+                                         " LEFT JOIN " TBL_FRAGMENTS " f ON f.id=n.id"
+                                         " LEFT JOIN " TBL_DOCUMENTS " doc ON doc.id=f.document"
+                                         " ORDER BY doc.k, n.id");
         static thread_local CacheQuery qu("SELECT id FROM " TBL_NOVELS "");
         CacheQuery& s = sorted ? qs : qu;
         return s.vec<Novel>();
@@ -161,7 +164,7 @@ namespace yq::mithril::cdb {
 
     NKI                 nki(Novel l, bool autoKey)
     {
-        static thread_local CacheQuery    s("SELECT title,iconFROM " TBL_NOVELS " WHERE id=?");
+        static thread_local CacheQuery    s("SELECT title, icon FROM " TBL_NOVELS " WHERE id=?");
         auto s_af = s.af();
         s.bind(1, l.id);
         if(s.step() == SQResult::Row){
