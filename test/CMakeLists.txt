@@ -23,4 +23,3 @@ macro(doodletest name)
 endmacro()
 
 add_subdirectory(mithril)
-

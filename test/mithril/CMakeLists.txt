@@ -13,3 +13,5 @@ endmacro()
 
 mithril_test(graphviz_builder)
 mithril_test(idql)
+
+target_compile_definitions(test_graphviz_builder PRIVATE YQ_GRAPHVIZ_SQL="${CMAKE_CURRENT_SOURCE_DIR}/../share/db/graphviz.sql")
