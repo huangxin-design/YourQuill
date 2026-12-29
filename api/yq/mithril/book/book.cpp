@@ -1,0 +1,16 @@
+////////////////////////////////////////////////////////////////////////////////
+//
+//  YOUR QUILL
+//
+////////////////////////////////////////////////////////////////////////////////
+
+// Auto-generated file
+
+#include "Book.ipp"
+#include "BookArg.ipp"
+#include "BookCDB.ipp"
+#include "BookHtml.ipp"
+#include "BookJson.ipp"
+#include "BookPost.ipp"
+#include "BookProvider.ipp"
+#include "BookSearch.ipp"

@@ -26,11 +26,14 @@ function fetchJSON(url) {
         });
 }
 
-function pathRewrite(url, path){
+function pathRewrite(url, path, query=null){
 	var ret = new URL(url.toString());
 	ret.pathname = path;
+	if(query != null)
+		ret.search	= query;
 	return ret;
 }
+
 
 function thumbnail(x, icon, obj = false)
 {
@@ -48,6 +51,8 @@ function thumbnail(x, icon, obj = false)
 class Obj {
 	constructor(pn, arg=false)
 	{
+        this.curl   = false;
+        this.ctitle = null;
         if(arg == false){
             this.id     = 0;
             this.key	= '';
@@ -126,7 +131,10 @@ class Obj {
     }
     
     title(){
-        return this.key;
+        if(this.ctitle != null)
+            return this.ctitle;
+        else 
+            return this.key;
     }
     
     brief(){
@@ -134,12 +142,13 @@ class Obj {
     }
     
     url(){
-        return false;
+        return this.curl;
     }
 };
 
 
-
+function emptyLambda() {
+}
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -175,3 +184,106 @@ function wrapHorzCardTable(table, items, cols=3){
         }
     }
 }
+
+function nonnull(items){
+    for( const i of items){
+		if(i != null)
+			return i;
+	}
+	return null;
+}
+
+
+    class ToggledVisibility {
+        constructor (spnID, divID, onoff=0){
+            this.span = document.getElementById(spnID);
+            if(this.span == null)
+                return;
+            this.div = document.getElementById(divID);
+            if(this.div == null)
+                return;
+
+            this.closedIcon = document.createElement("img");
+            this.closedIcon.setAttribute("src", "/img/right.svg");
+            this.closedIcon.setAttribute("class", "button");
+            this.closedIcon.setAttribute("alt", "closed");
+
+            this.openIcon = document.createElement("img");
+            this.openIcon.setAttribute("src", "/img/down.svg");
+            this.openIcon.setAttribute("class", "button");
+            this.openIcon.setAttribute("alt", "open");
+
+            this.span.prepend(this.closedIcon);
+            this.span.prepend(this.openIcon);
+        
+            if(onoff){
+                this.open();
+            } else {
+                this.close();
+            }
+        
+            this.closedIcon.addEventListener("click", () => {
+                this.open();
+            });
+            
+            this.openIcon.addEventListener("click", () => {
+                this.close();
+            });
+
+        }
+        
+        open()
+        {
+            this.closedIcon.style.display  = "none";
+            this.openIcon.style.display    = "inline";
+            this.div.style.display         = "block";
+        }
+        
+        close()
+        {
+            this.closedIcon.style.display  = "inline";
+            this.openIcon.style.display    = "none";
+            this.div.style.display         = "none";
+        }
+    };
+    
+    
+    
+    
+
+function clickGraph(divID, title, graphID, onoff=0){
+    if(divID == null)
+        return;
+    let div = document.getElementById(divID);
+    if(div == null){
+        console.log("Bad element!");
+        return;
+    }
+    
+    let spnID   = divID + "Span";
+    let spn = document.createElement("span");
+    spn.setAttribute("id", spnID);
+    spn.style.display   = "inline";
+    div.appendChild(spn);
+    
+    let h2  = document.createElement("h2");
+    h2.innerText    = title;
+    h2.style.display    = "inline";
+    div.appendChild(h2);
+    
+    
+    let miniID  = divID + "Div";
+    let miniDiv = document.createElement("div");
+    miniDiv.setAttribute("id", miniID);
+    div.appendChild(miniDiv);
+   
+    new ToggledVisibility(spnID, miniID, onoff);
+    if(graphID == 0){
+        miniDiv.innerText   = "(no graph specified)";
+        return;
+    }
+   
+    miniDiv.innerText   = "(pending)";
+   
+}
+

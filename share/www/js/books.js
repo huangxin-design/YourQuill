@@ -16,6 +16,10 @@ class Book extends Obj {
     brief(){
         return this.data.brief;
     }
+
+    url(){
+        return `/book?id=${this.id}`;
+    }
 };
 
 function toBooks(data) {

@@ -12,11 +12,7 @@
 <table class="nh">
     <tr class="nh">
         <td class="nh-icon"><img class="nh" src="img/folder-documents.svg"/></td>
-        <td class="nh-link"><a href="/file/explore">Files &amp; Folders</a></td>
-    </tr>
-    <tr class="nh">
-        <td class="nh-icon"><img class="nh" src="img/categories.svg"/></td>
-        <td class="nh-link">Categories</td>
+        <td class="nh-link"><a href="/file/explorer">Files &amp; Folders</a></td>
     </tr>
     <tr class="nh">
         <td class="nh-icon"><img class="nh" src="img/browse.svg"/></td>
@@ -24,24 +20,32 @@
     </tr>
     <tr><td colspan="2"><hr width="50%" /></td></tr>
     <tr class="nh">
-        <td class="nh-icon"><img class="nh" src="img/books.svg"/></td>
-        <td class="nh-link"><a href="/books">Books</a></td>
+        <td class="nh-icon"><img class="nh" src="img/data-collection.svg"/></td>
+        <td class="nh-link"><a href="/atoms">Atoms & Data</a></td>
     </tr>
     <tr class="nh">
-        <td class="nh-icon"><img class="nh" src="img/characters.svg"/></td>
-        <td class="nh-link"><a href="/characters">Characters</a></td>
+        <td class="nh-subicon"><img class="subnh" src="img/books.svg"/></td>
+        <td class="nh-sublink"><a href="/books">Books</a></td>
+    </tr>
+    <tr class="nh">
+        <td class="nh-subicon"><img class="subnh" src="img/characters.svg"/></td>
+        <td class="nh-sublink"><a href="/characters">Characters</a></td>
     </tr>
     <tr class="nh">
         <td class="nh-icon"><img class="nh" src="img/essays.svg"/></td>
         <td class="nh-link">Essays</td>
     </tr>
     <tr class="nh">
+        <td class="nh-subicon"><img class="subnh" src="img/random.svg"/></td>
+        <td class="nh-sublink"><a href="/games">Games</a></td>
+    </tr>
+    <tr class="nh">
         <td class="nh-icon"><img class="nh" src="img/groups.svg"/></td>
         <td class="nh-link"><a href="/groups">Groups &amp; Organizations</groups:</td>
     </tr>
     <tr class="nh">
-        <td class="nh-icon"><img class="nh" src="img/places.svg"/></td>
-        <td class="nh-link"><a href="/places">Places</td></td>
+        <td class="nh-subicon"><img class="subnh" src="img/places.svg"/></td>
+        <td class="nh-sublink"><a href="/places">Places</td></td>
     </tr>
     <tr class="nh">
         <td class="nh-icon"><img class="nh" src="img/stories.svg"/></td>
@@ -59,12 +63,37 @@
         <td class="nh-link"><a href="/admin">Administration</a></td>
     </tr>
     <tr class="nh">
+        <td class="nh-subicon"><a href="/categories"><img class="subnh" src="img/categories.svg"/></a></td>
+        <td class="nh-sublink"><a href="/categories">Categories</a></td>
+    </tr>
+    <tr class="nh">
+        <td class="nh-subicon">&Subset;</td>
+        <td class="nh-sublink"><a href="/classes">Classes</a></td>
+    </tr>
+    <tr class="nh">
+        <td class="nh-subicon">&angsph;</td>
+        <td class="nh-sublink"><a href="/fields">Fields</a></td>
+    </tr>
+    <tr class="nh">
+        <td class="nh-subicon">&starf;</td>
+        <td class="nh-sublink"><a href="/tags">Tags</a></td>
+    </tr>
+    <tr class="nh">
+        <td class="nh-subicon"><a href="/users"><img class="subnh" src="img/users.svg"/></a></td>
+        <td class="nh-sublink"><a href="/users">Users</a></td>
+    </tr>
+    <tr><td colspan="2"><hr width="50%" /></td></tr>
+    <tr class="nh">
         <td class="nh-icon"><a href="/help"><img class="nh" src="img/help.svg"/></a></td>
         <td class="nh-link"><a href="/help">Help &amp; Documentation</a></td>
     </tr>
     <tr class="nh">
         <td class="nh-icon"><a href="/dev"><img class="nh" src="img/developers.svg"/></a></td>
         <td class="nh-link"><a href="/dev">Developers</a></td>
+    </tr>
+    <tr class="nh">
+        <td></td>
+        <td class="nh-sublink"><a href="/dev/web/pages">All Pages</a></td>
     </tr>
 </table>
 

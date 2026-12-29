@@ -1,3 +1,4 @@
+////////////////////////////////////////////////////////////////////////////////
 //
 //  YOUR QUILL
 //
@@ -75,7 +76,8 @@ using namespace yq::mithril::html;
 #include "p/directory.ipp"
 #include "p/document.ipp"
 #include "p/doodle.ipp"
-#include "p/explorer.ipp"
+#include "p/editor.ipp"
+//#include "p/explorer.ipp"
 #include "p/field.ipp"
 #include "p/folder.ipp"
 #include "p/fragment.ipp"
@@ -166,7 +168,8 @@ namespace {
         reg_directory_pages();
         reg_document_pages();
         reg_doodle_pages();
-        reg_explorer_pages();
+        reg_editor_pages();
+        //reg_explorer_pages();
         reg_field_pages();
         reg_folder_pages();
         reg_fragment_pages();
@@ -213,6 +216,7 @@ namespace {
         reg_webtemplate("/dev", wksp::shared("www/developer.ht"sv)).source(".developer");
         reg_webpage("/dev/**", wksp::shared_all("www/dev"sv));
         
+        reg_webtemplate("/file/explorer", wksp::shared("www/file/explorer.ht"sv));
         reg_webtemplate("/files", wksp::shared("www/files.ht"sv));
         reg_webtemplate("/help", wksp::shared("www/help.ht"sv));
         reg_webpage("/beta/**", make_dir_set(".beta"sv, "www/beta"sv));
@@ -223,7 +227,7 @@ namespace {
         reg_webpage("/js/jquery.js", wksp::shared("www/js/jquery.js"sv));      // precaching
         reg_webimage("/logo", wksp::shared("www/img/yquill.svg"sv), Folder(), ".logo").alt_path("/favicon.ico");
         reg_webpage("/pkg/**", wksp::shared_all("www/pkg"sv));
-
+        reg_webpage("/test/**", make_dir_set(".test", "www/test"sv));
     }
     
     YQ_INVOKE(reg_me();)

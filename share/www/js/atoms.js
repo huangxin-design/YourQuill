@@ -16,6 +16,10 @@ class Atom extends Obj {
     brief(){
         return this.data.brief;
     }
+
+    url(){
+        return `/atom?id=${this.id}`;
+    }
 };
 
 

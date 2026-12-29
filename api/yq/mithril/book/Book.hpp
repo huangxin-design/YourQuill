@@ -21,6 +21,7 @@ namespace yq::mithril {
     };
 }
 
+YQ_ATOM_TYPE(yq::mithril::Book)
 YQ_TYPE_DECLARE(yq::mithril::Book)
 YQ_TYPE_DECLARE(yq::mithril::BookSet)
 YQ_TYPE_DECLARE(yq::mithril::BookVector)

@@ -1,0 +1,16 @@
+////////////////////////////////////////////////////////////////////////////////
+//
+//  YOUR QUILL
+//
+////////////////////////////////////////////////////////////////////////////////
+
+// Auto-generated file
+
+#include "Game.ipp"
+#include "GameArg.ipp"
+#include "GameCDB.ipp"
+#include "GameHtml.ipp"
+#include "GameJson.ipp"
+#include "GamePost.ipp"
+#include "GameProvider.ipp"
+#include "GameSearch.ipp"

@@ -16,6 +16,10 @@ class Place extends Obj {
     brief(){
         return this.data.brief;
     }
+
+    url(){
+        return `/place?id=${this.id}`;
+    }
 };
 
 function toPlaces(data) {

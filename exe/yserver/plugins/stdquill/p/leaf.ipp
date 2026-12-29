@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <yq/mithril/html/XEntry.hpp>
 #include <yq/mithril/leaf/LeafJson.hpp>
 #include <yq/mithril/leaf/LeafSearch.hpp>
 

@@ -1,0 +1,23 @@
+#! (No Atom)
+
+<img class="bio" id="image" width="30%" align="right" />
+
+<div id="Header" ></div>
+<div id="Attributes" ></div>
+<div id="Context" ></div>
+
+<script src="/js/entities.js"></script>
+<script src="/js/classes.js"></script>
+<script src="/js/details.js"></script>
+<script>
+    var entity = run("/api/entity", (data) => {
+        return new Entity(data);
+    }, firstLoad);
+    
+    function firstLoad(entity){
+        atomHeader(entity);
+        atomAttributes();
+        atomContext();
+    }
+</script>
+

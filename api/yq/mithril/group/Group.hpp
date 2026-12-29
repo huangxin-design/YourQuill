@@ -22,6 +22,7 @@ namespace yq::mithril {
     };
 }
 
+YQ_ATOM_TYPE(yq::mithril::Group)
 YQ_TYPE_DECLARE(yq::mithril::Group)
 YQ_TYPE_DECLARE(yq::mithril::GroupSet)
 YQ_TYPE_DECLARE(yq::mithril::GroupVector)

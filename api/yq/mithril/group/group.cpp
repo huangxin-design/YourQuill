@@ -1,0 +1,16 @@
+////////////////////////////////////////////////////////////////////////////////
+//
+//  YOUR QUILL
+//
+////////////////////////////////////////////////////////////////////////////////
+
+// Auto-generated file
+
+#include "Group.ipp"
+#include "GroupArg.ipp"
+#include "GroupCDB.ipp"
+#include "GroupHtml.ipp"
+#include "GroupJson.ipp"
+#include "GroupPost.ipp"
+#include "GroupProvider.ipp"
+#include "GroupSearch.ipp"

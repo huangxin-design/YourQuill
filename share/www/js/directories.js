@@ -5,3 +5,10 @@ class Directory extends Obj {
 		super("/api/directory", arg);
 	}
 };
+
+function toDirectories(data) {
+    var ret = [];
+    for( const x of data)
+        ret.push(new Directory(x));
+    return ret;
+}

@@ -10,6 +10,7 @@
 #include <yq/mithril/preamble.hpp>
 
 namespace yq::mithril {
+    bool          search(WebSearcher<Folder>&, folder_k);
     bool          search(WebSearcher<Folder>&, parent_k);
     FolderVector  search(WebContext&, folder_k);
 }

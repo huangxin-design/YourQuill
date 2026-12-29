@@ -30,7 +30,7 @@ namespace yq::mithril {
     {
     }
 
-    bool  WebPage::anonymouse_posting() const
+    bool  WebPage::anonymous_posting() const
     {
         return has(Flag::POST_ANON);
     }

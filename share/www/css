@@ -18,6 +18,18 @@ IMG.nh {
     max-height: 1.5em;
 }
 
+IMG.subnh {
+    vertical-align: middle;
+    max-width: 1.6em;
+    max-height: 1.2em;
+}
+
+img.button {
+    vertical-align: middle;
+    max-width: 2em;
+    max-height: 1.5em;
+}
+
 TABLE.attrs {
     outline-style:groove;
     width:30%;
@@ -54,6 +66,7 @@ TR.nh {
 
 TD.nh-icon {
     text-align: center;
+    font-size: 200%;
 }
 
 TD.nh-link {
@@ -61,6 +74,20 @@ TD.nh-link {
 }
 
 td.nh-link a {
+    color: var(--background-color);
+}
+
+TD.nh-subicon {
+    font-size: 160%;
+    text-align: center;
+    padding-left: 1em;
+}
+
+TD.nh-sublink {
+    padding-left: 1em;
+}
+
+td.nh-sublink a {
     color: var(--background-color);
 }
 
@@ -150,6 +177,11 @@ TD.icon {
     text-align: center;
 }
 
+TD.subicon {
+    padding-left: 1em;
+    text-align: center;
+}
+
 TD.icon img {
     object-fit: contain;
 }
@@ -172,6 +204,27 @@ img.large {
 img.icon {
     max-width: 64px;
     max-height: 48px;
+}
+
+/*
+	This is for dropdowns....
+*/
+.dropbtn {
+	padding: 16px;
+}
+
+.dropdown {
+	position: relative;
+	display: inline-block;
+}
+
+.dropHide {
+	display: none;
+	z-index: 1;
+}
+
+.dropShow {
+	display: block;
 }
 
 

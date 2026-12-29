@@ -5,3 +5,9 @@ class Fragment extends Obj {
 	}
 };
 
+function toFragments(data) {
+    var ret = [];
+    for( const x of data)
+        ret.push(new Fragment(x));
+    return ret;
+}

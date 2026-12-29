@@ -1,0 +1,21 @@
+#! Game
+
+<div id="Header" ></div>
+<div id="Attributes" ></div>
+<div id="Context" ></div>
+
+<script src="/js/games.js"></script>
+<script src="/js/classes.js"></script>
+<script src="/js/details.js"></script>
+<script>
+    var game = run("/api/game", (data) => {
+        return new Game(data);
+    }, firstLoad);
+    
+    function firstLoad(game){
+        atomHeader(game);
+        atomAttributes();
+        atomContext();
+    }
+</script>
+

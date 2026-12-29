@@ -145,5 +145,9 @@ namespace {
                 reg_webpage<p_dev_document_roots>("/dev/document/root_dirs").argument("id", "Document ID").label("Roots")
             });
             reg_webpage<p_dev_documents>("/dev/documents"); 
+
+            reg_webtemplate("/document", wksp::shared("www/document.ht"sv));
+            reg_webtemplate("/documents", wksp::shared("www/documents.ht"sv));
+
         }
 }
