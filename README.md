@@ -4,12 +4,7 @@ Your Quill is about world building for stories, universes, D&D campaigns, or eve
 
 **Data resides with the USER** is an important mantra in this development, thus the user controls any "cloud".
 
-
-
-
-(TODO--FILL THIS IN)
-
-
+[Start your first workspace on Linux](QuickStart.md) with the example project and web server.
 
 ## Additional Information
 
