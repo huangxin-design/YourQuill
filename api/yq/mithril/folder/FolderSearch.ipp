@@ -20,7 +20,7 @@ namespace yq::mithril {
             },
             [](Folder p) -> auto
             {
-                return cdb::child_folders(p, Sorted::YES);
+                return cdb::child_folders(p, Sorted(Sorted::YES));
             },
             [](Folder p, Folder c) -> bool
             {
@@ -38,7 +38,7 @@ namespace yq::mithril {
             },
             [](Folder p) -> auto
             {
-                return cdb::child_folders(p, Sorted::YES);
+                return cdb::child_folders(p, Sorted(Sorted::YES));
             },
             [](Folder p, Folder c) -> bool
             {

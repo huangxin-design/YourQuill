@@ -22,7 +22,7 @@ namespace yq::mithril {
             },
             [](Folder f) -> auto
             {
-                return cdb::child_documents(f, Sorted::YES);
+                return cdb::child_documents(f, Sorted(Sorted::YES));
             },
             [](Folder f, Document d) -> bool
             {

@@ -67,7 +67,9 @@ namespace yq::mithril::cdb {
     LeafVector                  all_leafs(Tag t, Sorted sorted)
     {
         static thread_local CacheQuery qu("SELECT leaf FROM " TBL_LEAF_TAG " WHERE tag=?");
-        static thread_local CacheQuery qs("SELECT leaf FROM " TBL_LEAF_TAG " INNER JOIN " TBL_TAGS " ON " TBL_LEAF_TAG ".tag=" TBL_TAGS ".id WHERE tag=? ORDER BY " TBL_TAGS ".k");
+        static thread_local CacheQuery qs("SELECT " TBL_LEAF_TAG ".leaf FROM " TBL_LEAF_TAG
+                                         " INNER JOIN " TBL_LEAFS " ON " TBL_LEAF_TAG ".leaf=" TBL_LEAFS ".id"
+                                         " WHERE " TBL_LEAF_TAG ".tag=? ORDER BY " TBL_LEAFS ".k");
         CacheQuery& s = sorted ? qs : qu;
         return s.vec<Leaf>(t.id);
     }
