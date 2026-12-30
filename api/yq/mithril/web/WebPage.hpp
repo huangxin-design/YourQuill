@@ -114,7 +114,7 @@ namespace yq::mithril {
         virtual void    handle(WebContext&) const = 0;
         
         //! TRUE if anonymous posting is allowed
-        bool                        anonymouse_posting() const;
+        bool                        anonymous_posting() const;
         
         //! List of arguments expected for GET/POST queries
         const std::vector<Arg>&     args() const { return m_args; }

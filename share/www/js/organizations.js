@@ -16,6 +16,10 @@ class Organization extends Obj {
     brief(){
         return this.data.brief;
     }
+
+    url(){
+        return `/organization?id=${this.id}`;
+    }
 };
 
 function toOrganizations(data) {

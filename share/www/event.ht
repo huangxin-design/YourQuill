@@ -1,0 +1,25 @@
+#! (No Atom)
+
+<img class="bio" id="image" width="30%" align="right" />
+
+<div id="Header" ></div>
+<div id="Attributes" ></div>
+<div id="EventTree" ></div>
+<div id="Context" ></div>
+
+<script src="/js/classes.js"></script>
+<script src="/js/events.js"></script>
+<script src="/js/details.js"></script>
+<script>
+    var event = run("/api/event", (data) => {
+        return new Event(data);
+    }, firstLoad);
+    
+    function firstLoad(event){
+        atomHeader(event);
+        atomAttributes();
+        atomContext();
+        clickGraph("EventTree", "Event Tree", 0);
+    }
+</script>
+

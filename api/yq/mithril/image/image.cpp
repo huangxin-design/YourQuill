@@ -1,0 +1,16 @@
+////////////////////////////////////////////////////////////////////////////////
+//
+//  YOUR QUILL
+//
+////////////////////////////////////////////////////////////////////////////////
+
+// Auto-generated file
+
+#include "Image.ipp"
+#include "ImageArg.ipp"
+#include "ImageCDB.ipp"
+#include "ImageHtml.ipp"
+#include "ImageJson.ipp"
+#include "ImagePost.ipp"
+#include "ImageProvider.ipp"
+#include "ImageSearch.ipp"

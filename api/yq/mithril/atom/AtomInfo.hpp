@@ -8,6 +8,7 @@
 
 #include <yq/mithril/atom/Atom.hpp>
 #include <yq/mithril/attribute/Attribute.hpp>
+#include <yq/mithril/document/Document.hpp>
 #include <yq/mithril/field/Field.hpp>
 #include <yq/mithril/image/Image.hpp>
 #include <yq/mithril/leaf/Leaf.hpp>
@@ -21,6 +22,8 @@ namespace yq::mithril {
         std::string     name;
         Image           icon;
         Atom            parent;
+        Document        document; 
+        
         bool operator==(const Info&) const = default;
     };
 

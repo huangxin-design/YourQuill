@@ -165,7 +165,8 @@ namespace {
 
         void reg_server_pages()
         {
-            reg_webpage<p_dev_echo>({hGet, hPost}, "/dev/echo");
+            reg_webpage<p_dev_echo>(hGet, "/dev/echo");
+            reg_webpage<p_dev_echo>(hPost, "/dev/echo").anon_post();
             reg_webpage<p_dev_server>("/dev/server").local();
             reg_webpage<p_dev_webdirs>("/dev/web/directories");
             reg_webpage<p_dev_webexts>("/dev/web/extensions"); 

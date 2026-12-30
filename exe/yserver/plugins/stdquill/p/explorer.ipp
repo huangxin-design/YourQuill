@@ -118,6 +118,6 @@ namespace {
 
         void reg_explorer_pages()
         {
-            reg_webpage<p_explorer>("/file/explore");
+            //reg_webpage<p_explorer>("/file/explore");
         }
 }

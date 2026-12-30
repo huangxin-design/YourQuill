@@ -1,0 +1,16 @@
+////////////////////////////////////////////////////////////////////////////////
+//
+//  YOUR QUILL
+//
+////////////////////////////////////////////////////////////////////////////////
+
+// Auto-generated file
+
+#include "Doodle.ipp"
+#include "DoodleArg.ipp"
+#include "DoodleCDB.ipp"
+#include "DoodleHtml.ipp"
+#include "DoodleJson.ipp"
+#include "DoodlePost.ipp"
+#include "DoodleProvider.ipp"
+#include "DoodleSearch.ipp"

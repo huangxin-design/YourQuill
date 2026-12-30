@@ -22,6 +22,7 @@ namespace {
             json    ret{
                 { "author", wksp::author() },
                 { "abbreviation", wksp::abbreviation() },
+                { "background", (bool) gHasBackground },
                 { "bkcolor", gBkColor },
                 { "copyright", wksp::copyright().text },
                 { "c_stance", key_of(wksp::copyright().stance) },

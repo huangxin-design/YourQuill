@@ -211,8 +211,9 @@ namespace {
                 .description("List of atoms meeting search criteria, or ALL atoms (default)")
             ;
         
-            reg_webpage<p_atom>("/atom").argument("ID", "Atom ID");
+            //reg_webpage<p_atom>("/atom").argument("ID", "Atom ID");
 
+            reg_webtemplate("/atom", wksp::shared("www/atom.ht"sv));
             reg_webtemplate("/atoms", wksp::shared("www/atoms.ht"sv));
         
             reg_webgroup({

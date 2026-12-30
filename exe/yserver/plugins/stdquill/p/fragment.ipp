@@ -163,5 +163,9 @@ namespace {
             });
             reg_webpage<p_dev_fragment_image>("/dev/fragment/image").argument("id", "ID for fragment"); 
             reg_webpage<p_dev_fragments>("/dev/fragments");
+
+            reg_webtemplate("/fragment", wksp::shared("www/fragment.ht"sv));
+            reg_webtemplate("/fragments", wksp::shared("www/fragments.ht"sv));
+
         }
 }

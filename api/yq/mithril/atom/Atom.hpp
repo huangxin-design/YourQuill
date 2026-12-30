@@ -42,6 +42,9 @@ namespace yq::mithril {
         
         //! Full subkey for given atom/child (no '#' is included)
         static std::string  sub_key(Atom at, std::string_view ck);
+        
+        static bool         key_greater(Atom, Atom);
+        static bool         key_less(Atom, Atom);
     };
     
     /*! \brief Property of the atoms
@@ -56,7 +59,14 @@ namespace yq::mithril {
         constexpr operator uint64_t() const noexcept { return id; }
         constexpr bool valid() const { return static_cast<bool>(id); }
     };
+    
+    template <typename> struct is_atom : std::false_type {};
+    template <typename T> constexpr bool is_atom_v = is_atom<T>::value;
 }
+
+#define YQ_ATOM_TYPE(cls) template <> struct yq::mithril::is_atom<cls> : std::true_type {}; 
+
+YQ_ATOM_TYPE(yq::mithril::Atom)
 
 YQ_TYPE_DECLARE(yq::mithril::Atom)
 YQ_TYPE_DECLARE(yq::mithril::AtomSet)

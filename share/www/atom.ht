@@ -1,0 +1,23 @@
+#! (No Atom)
+
+<img class="bio" id="image" width="30%" align="right" />
+
+<div id="Header" ></div>
+<div id="Attributes" ></div>
+<div id="Context" ></div>
+
+<script src="/js/atoms.js"></script>
+<script src="/js/classes.js"></script>
+<script src="/js/details.js"></script>
+<script>
+    var atom = run("/api/atom", (data) => {
+        return new Atom(data);
+    }, firstLoad);
+    
+    function firstLoad(atom){
+        atomHeader(atom);
+        atomAttributes();
+        atomContext();
+    }
+</script>
+

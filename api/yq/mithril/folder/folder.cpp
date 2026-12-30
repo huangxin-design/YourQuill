@@ -1,0 +1,16 @@
+////////////////////////////////////////////////////////////////////////////////
+//
+//  YOUR QUILL
+//
+////////////////////////////////////////////////////////////////////////////////
+
+// Auto-generated file
+
+#include "Folder.ipp"
+#include "FolderArg.ipp"
+#include "FolderCDB.ipp"
+#include "FolderHtml.ipp"
+#include "FolderJson.ipp"
+#include "FolderPost.ipp"
+#include "FolderProvider.ipp"
+#include "FolderSearch.ipp"

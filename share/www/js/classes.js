@@ -10,7 +10,11 @@ class Class extends Obj {
     }
 
     title(){
-        return this.data.name;
+		if(this.data.name != ''){
+			return this.data.name;
+		} else {
+			return this.key;
+		}
     }
     
     brief(){

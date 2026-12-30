@@ -17,10 +17,10 @@ namespace yq::tachyon {
     class TEManager;
     class TypedID;
 }
+using namespace yq::tachyon;
 #endif
 
 using namespace yq;
-using namespace yq::tachyon;
 
 extern const Url&           gHomeUrl;
 extern const uint16_t&      gPort;

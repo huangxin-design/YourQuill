@@ -1,0 +1,12 @@
+#! Fragments
+
+<input id="ColumnSlider" type="range" min="1" max="10" value="3"/>
+<table id="FragmentTable">
+    <tr><td> LOADING...
+</table>
+
+<script src="/js/fragments.js"></script>
+<script src="/js/tabular.js"></script>
+<script>
+	reloadFragments();
+</script>

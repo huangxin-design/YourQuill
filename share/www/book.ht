@@ -1,0 +1,26 @@
+#! (No Atom)
+
+<img class="bio" id="image" width="30%" align="right" />
+
+<div id="Header" ></div>
+<div id="Attributes" ></div>
+<div id="Context" ></div>
+
+<h2>Context</h2>
+<div id="context" />
+
+<script src="/js/books.js"></script>
+<script src="/js/classes.js"></script>
+<script src="/js/details.js"></script>
+<script>
+    var book = run("/api/book", (data) => {
+        return new Book(data);
+    }, firstLoad);
+    
+    function firstLoad(book){
+        atomHeader(book);
+        atomAttributes();
+        atomContext();
+    }
+</script>
+

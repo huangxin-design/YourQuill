@@ -21,6 +21,7 @@ namespace yq::mithril {
     };
 }
 
+YQ_ATOM_TYPE(yq::mithril::Event)
 YQ_TYPE_DECLARE(yq::mithril::Event)
 YQ_TYPE_DECLARE(yq::mithril::EventSet)
 YQ_TYPE_DECLARE(yq::mithril::EventVector)

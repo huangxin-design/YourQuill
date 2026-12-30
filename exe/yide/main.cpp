@@ -15,6 +15,7 @@
 #include <yq/mithril/wksp/Workspace.hpp>
 #include <yq/net/Curl.hpp>
 #include <yq/net/json.hpp>
+#include <yq/net/Url.hpp>
 #include <yq/process/PluginLoader.hpp>
 #include <yq/sql/SqlLite.hpp>
 #include <yq/text/parse.hpp>
@@ -37,7 +38,10 @@
 using namespace yq;
 using namespace yq::gluon;
 using namespace yq::mithril;
+
+#ifdef YIDE_VULKAN
 using namespace yq::tachyon;
+#endif
 
 //  MOTTO:  Detangling Photons
 

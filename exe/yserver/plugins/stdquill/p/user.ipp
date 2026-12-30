@@ -38,6 +38,44 @@ namespace {
             return j;
         }
         
+        static const json kNotUser = {
+            { "user", 0 }
+        };
+
+        json p_api_user_login(WebContext& ctx)
+        {
+            ctx.decode_post();
+        
+            std::string  usr    = ctx.rx_post.first("user");
+            std::string  pwd    = ctx.rx_post.first("pass");
+            
+            if(usr.empty())
+                return kNotUser;
+            User v = cdb::user(usr);
+            if(!v)
+                return kNotUser;
+            
+            //  We'll get clever to passwords... (later)
+            if(usr != pwd)
+                return kNotUser;
+            
+            ctx.set_user(v);
+            
+            json j{
+                { "user", v.id },
+                { "uwriter", cdb::is_writer(v) },
+                { "ukey", cdb::key(v) },
+                { "uadmin", cdb::is_admin(v) }
+            };
+            return j;
+        }
+        
+        json p_api_user_logout(WebContext& ctx)
+        {
+            ctx.set_user({});
+            return kNotUser;
+        }
+
         json p_api_users(WebContext& ctx)
         {
             UserVector  ret = search(ctx, USER);
@@ -162,6 +200,8 @@ namespace {
         void reg_user_pages()
         {
             reg_webpage<p_api_user>("/api/user").argument("ID", "User ID");
+            reg_webpage<p_api_user_login>(hPost, "/api/user/login").anon_post();
+            reg_webpage<p_api_user_logout>(hPost, "/api/user/logout").anon_post();
             reg_webpage<p_api_user_key>("/api/user/key").argument("ID", "User ID");
             reg_webpage<p_api_users>("/api/users");
 
@@ -175,5 +215,8 @@ namespace {
                 .argument("id", "User id (number)")
             ;
             reg_webpage<p_dev_users>("/dev/users");
+
+            reg_webtemplate("/user", wksp::shared("www/user.ht"sv));
+            reg_webtemplate("/users", wksp::shared("www/users.ht"sv));
         }
 }

@@ -1,39 +1,31 @@
 #! (No Character)
 
+<style>
+</style>
+
+<img class="bio" id="bioImage" width="30%" align="right" />
+
+<div id="Header" ></div>
+<div id="Attributes" ></div>
+<div id="FamilyTree" ></div>
+<div id="Context" ></div>
+
 <script src="/js/characters.js"></script>
-
-
-<table>
-    <tr><td width="75%" align="left">
-    This is the page for a character.  Seriously, don't look!
-    <td width="25%" align="right"><img id="bio" alt="bio" src="http://localhost" />
-</table>
-
-
+<script src="/js/classes.js"></script>
+<script src="/js/details.js"></script>
 <script>
-
-    var img = document.getElementById("bio");
-    var char    = null;
-
-    function relayout()
-    {
-        var title               = document.getElementById("title");
-        title.innerText         = char.title();
-        document.title          = char.title();
+    var character = run("/api/character", (data) => {
+        return new Character(data);
+    }, firstLoad);
+    
+    function firstLoad(character){
+    console.log(character);
+        atomHeader(character);
+        atomAttributes();
+        clickGraph("FamilyTree", "Family Tree", 0);
+        atomContext();
     }
-
-    function update() {
-		fetch(pathRewrite(window.location, "/api/character"))
-			.then((response) => response.json())
-			.then((data) => 
-			{
-                char    = new Character(data);
-                console.log(char)
-
-                relayout();
-			}
-		);
-    }
-    update();
-
+    
+    new ToggledVisibility("FamilyTreeSpan", "FamilyTreeDiv");
 </script>
+

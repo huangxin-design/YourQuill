@@ -308,7 +308,7 @@ namespace yq::mithril::wksp {
         #endif
 
         #ifdef __unix__
-        for(const char* z : { "/usr/local/share/yquill", "/usr/share/yquill"} ){
+        for(const char* z : { "./share", "../share", "/usr/local/share/yquill", "/usr/share/yquill"} ){
             if(!access(z, R_OK|X_OK))
                 shared_dirs.push_back(z);
         }

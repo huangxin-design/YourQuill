@@ -20,6 +20,8 @@ namespace yq::mithril {
         constexpr bool valid() const { return static_cast<bool>(id); }
     };
 }
+
+YQ_ATOM_TYPE(yq::mithril::Character)
 YQ_TYPE_DECLARE(yq::mithril::Character)
 YQ_TYPE_DECLARE(yq::mithril::CharacterSet)
 YQ_TYPE_DECLARE(yq::mithril::CharacterVector)

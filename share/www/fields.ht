@@ -1,0 +1,13 @@
+#! Fields
+
+
+<input id="ColumnSlider" type="range" min="1" max="10" value="3"/>
+<table id="FieldTable">
+    <tr><td> LOADING...
+</table>
+
+<script src="/js/fields.js"></script>
+<script src="/js/tabular.js"></script>
+<script>
+	reloadFields();
+</script>

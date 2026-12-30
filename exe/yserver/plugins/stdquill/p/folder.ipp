@@ -6,6 +6,8 @@
 
 #pragma once
 
+#include <yq/mithril/document/DocumentJson.hpp>
+#include <yq/mithril/document/DocumentSearch.hpp>
 #include <yq/mithril/folder/FolderJson.hpp>
 #include <yq/mithril/folder/FolderSearch.hpp>
 
@@ -43,6 +45,16 @@ namespace {
             FolderVector  ret = search(ctx, FOLDER);
             return json{
                 { "folders", json_(ret) }
+            };
+        }
+
+        json p_api_folders_and_documents(WebContext& ctx)
+        {
+            FolderVector  folders = search(ctx, FOLDER);
+            DocumentVector  documents = search(ctx, DOCUMENT);
+            return json{
+                { "documents", json_(documents) },
+                { "folders", json_(folders) }
             };
         }
 
@@ -139,7 +151,10 @@ namespace {
             reg_webpage<p_api_folder>("/api/folder").argument("ID", "Folder ID");
             reg_webpage<p_api_folder_key>("/api/folder/key").argument("ID", "Folder ID");
             reg_webpage<p_api_folders>("/api/folders")
-                .argument("parent", "Specify owning folder")
+                .argument("folder", "Specify owning folder")
+            ;
+            reg_webpage<p_api_folders_and_documents>("/api/folders_and_documents")
+                .argument("folder", "Specify owning folder")
             ;
 
             reg_webgroup({
@@ -150,5 +165,9 @@ namespace {
                 reg_webpage<p_dev_folder_subs>("/dev/folder/subs").label("Subs")
             });
             reg_webpage<p_dev_folders>("/dev/folders");
+
+            reg_webtemplate("/folder", wksp::shared("www/folder.ht"sv));
+            reg_webtemplate("/folders", wksp::shared("www/folders.ht"sv));
+
         }
 }
